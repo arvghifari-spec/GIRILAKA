@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16301f">
+<meta name="description" content="Prototype aplikasi GIRILAKA — minyak pelindung kayu dan briket dari cangkang mete Wonogiri. E2BC Vol. 2 2026.">
+<title>GIRILAKA · Prototype Aplikasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2316301f'/%3E%3Cpath d='M14 76 50 22 86 76Z' fill='%23427a52'/%3E%3Cpath d='M50 26C50 26 34 46 34 56a16 16 0 0 0 32 0C66 46 50 26 50 26Z' fill='%23e09a35'/%3E%3Crect x='12' y='76' width='76' height='6' rx='3' fill='%238a6a2a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --g9:#0f2216; --g8:#16301f; --g7:#1f4029; --g6:#2a5636; --g5:#427a52; --g4:#6aa67a; --g2:#cfe5d4; --g1:#ebf5ee;
+  --a7:#9c5f12; --a6:#c47a1c; --a5:#e09a35; --a4:#f2b95c; --a2:#fbe3b8; --a1:#fdf3e1;
+  --cream:#f7f1e6; --paper:#fffdf8; --ink:#1c2a21; --mute:#5f6e64; --line:#e6dfd0;
+  --red:#d2553f; --blue:#2f7fb3;
+  --r:18px; --r-s:12px;
+  --shadow:0 10px 30px -12px rgba(22,48,31,.28);
+  --shadow-l:0 24px 60px -20px rgba(15,34,22,.45);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --disp:"Fraunces",Georgia,serif;
+  --nav-h:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);font-size:15px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit;color:inherit}
+img,svg{display:block}
+.hidden{display:none!important}
+h1,h2,h3{line-height:1.15}
+.disp{font-family:var(--disp);letter-spacing:-.01em}
+
+/* ================= SPLASH ================= */
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 30%,#24492f 0%,var(--g8) 55%,var(--g9) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+#splash canvas{position:absolute;inset:0;width:100%;height:100%}
+.sp-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px;text-align:center}
+.sp-logo{width:min(34vw,150px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.sp-logo .mtn{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.1s .2s cubic-bezier(.6,0,.2,1) forwards}
+.sp-logo .mtnfill{opacity:0;animation:fadein .6s 1.1s forwards}
+.sp-logo .drop{transform:translateY(-140px);opacity:0;animation:dropfall .9s 1.3s cubic-bezier(.4,0,.2,1.4) forwards}
+.sp-logo .base{transform:scaleX(0);transform-origin:center;transform-box:fill-box;animation:grow .6s 1.0s ease-out forwards}
+.sp-logo .shine{opacity:0;animation:fadein .4s 2.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes dropfall{0%{transform:translateY(-140px);opacity:0}60%{opacity:1}80%{transform:translateY(6px)}100%{transform:translateY(0);opacity:1}}
+.sp-word{display:flex;gap:2px;font-family:var(--disp);font-weight:800;font-size:clamp(38px,9vw,64px);letter-spacing:.04em}
+.sp-word span{display:inline-block;opacity:0;transform:translateY(30px) rotate(8deg);animation:letter .6s cubic-bezier(.2,.8,.2,1.2) forwards}
+.sp-word span.amb{color:var(--a4)}
+@keyframes letter{to{opacity:1;transform:none}}
+.sp-tag{opacity:0;animation:fadein .8s 2.6s forwards;color:var(--a2);font-size:clamp(13px,3.4vw,16px);letter-spacing:.18em;text-transform:uppercase}
+.sp-load{width:min(70vw,300px);margin-top:18px;opacity:0;animation:fadein .5s 2.8s forwards}
+.sp-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a5),var(--a4),#fff3d6);border-radius:9px;transition:width .25s}
+.sp-fact{margin-top:10px;font-size:13px;color:#cfe5d4;min-height:40px;transition:opacity .3s}
+.sp-mascot{position:absolute;bottom:-160px;right:6%;width:min(30vw,150px);animation:mascotUp 1s 2.9s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes mascotUp{to{bottom:4%}}
+.sp-skip{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;color:#cfe5d4;font-size:13px;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:99px;opacity:0;animation:fadein .4s 1s forwards}
+.sp-credit{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.08em}
+#wipe{position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--a5);clip-path:circle(0% at 50% 50%)}
+#wipe.go{animation:wipe 1.1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{0%{clip-path:circle(0% at 50% 50%)}50%{clip-path:circle(150% at 50% 50%)}100%{clip-path:circle(150% at 50% 50%);opacity:0}}
+
+/* ================= MASKOT ================= */
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.arm-r{transform-origin:84px 92px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sprout{transform-origin:60px 22px;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+
+/* ================= LOGIN ================= */
+#login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr;background:var(--cream)}
+@media(min-width:960px){#login{grid-template-columns:1.05fr 1fr}}
+.lg-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--g7),var(--g9));padding:28px 22px 36px;display:flex;flex-direction:column;gap:18px}
+@media(min-width:960px){.lg-hero{padding:48px 56px;justify-content:space-between;min-height:100vh}}
+.lg-hero .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45}
+.lg-hero .b1{width:340px;height:340px;background:var(--a6);top:-120px;right:-100px;animation:float 9s ease-in-out infinite}
+.lg-hero .b2{width:260px;height:260px;background:var(--g5);bottom:-80px;left:-80px;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,20px) scale(1.1)}}
+.brand{display:flex;align-items:center;gap:10px;position:relative}
+.brand svg{width:42px;height:42px}
+.brand b{font-family:var(--disp);font-size:22px;letter-spacing:.05em}
+.brand small{display:block;font-size:11px;color:var(--a2);letter-spacing:.12em;text-transform:uppercase;margin-top:-2px}
+.lg-copy{position:relative;max-width:520px}
+.lg-copy h1{font-family:var(--disp);font-size:clamp(28px,6.2vw,50px);font-weight:800;line-height:1.05}
+.lg-copy h1 em{font-style:normal;color:var(--a4);position:relative}
+.lg-copy p{margin-top:12px;color:#d6e8db;font-size:clamp(14px,3.6vw,16px);max-width:460px}
+.lg-stage{position:relative;display:flex;align-items:flex-end;gap:16px}
+.lg-stage .mascot{width:clamp(110px,26vw,190px);flex-shrink:0}
+.bubble{position:relative;background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;box-shadow:var(--shadow-l);max-width:280px;margin-bottom:60px;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+.bubble b{color:var(--a7)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.lg-stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lg-stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;backdrop-filter:blur(6px)}
+.lg-stats b{display:block;font-family:var(--disp);font-size:clamp(20px,5vw,28px);color:var(--a4)}
+.lg-stats span{font-size:11.5px;color:#cfe5d4;line-height:1.3;display:block}
+.lg-panel{display:flex;align-items:center;justify-content:center;padding:26px 18px 40px}
+@media(min-width:960px){.lg-panel{padding:48px}}
+.card-login{width:100%;max-width:480px;background:var(--paper);border-radius:24px;box-shadow:var(--shadow-l);padding:26px 22px;border:1px solid var(--line);animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:960px){.card-login{padding:34px 34px}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.card-login h2{font-family:var(--disp);font-size:26px}
+.card-login .sub{color:var(--mute);font-size:14px;margin-top:4px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.role{position:relative;text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px;background:#fff;transition:.25s;overflow:hidden}
+.role:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.role .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:8px;transition:.3s}
+.role b{display:block;font-size:14px}
+.role span{font-size:12px;color:var(--mute);line-height:1.3;display:block}
+.role.on{border-color:var(--a5);background:var(--a1)}
+.role.on .ic{transform:rotate(-8deg) scale(1.1)}
+.role.on::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--a5);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+.field{display:block;margin-bottom:12px}
+.field label{font-size:12.5px;font-weight:600;color:var(--mute);display:block;margin-bottom:5px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;outline:none;transition:.2s;font-size:15px}
+.field input:focus,.field select:focus{border-color:var(--g5);box-shadow:0 0 0 4px rgba(66,122,82,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;transition:.2s;font-size:15px;position:relative;overflow:hidden}
+.btn-p{background:linear-gradient(135deg,var(--g6),var(--g8));color:#fff;box-shadow:0 10px 20px -10px rgba(22,48,31,.6)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 14px 24px -10px rgba(22,48,31,.7)}
+.btn-a{background:linear-gradient(135deg,var(--a4),var(--a6));color:#2b1a03;box-shadow:0 10px 20px -10px rgba(196,122,28,.7)}
+.btn-a:hover{transform:translateY(-1px)}
+.btn-g{background:var(--g1);color:var(--g7)}
+.btn-o{border:1.5px solid var(--line);background:#fff}
+.btn-w{width:100%}
+.btn-s{padding:9px 14px;font-size:13.5px;border-radius:11px}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple .6s linear;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+.lg-foot{text-align:center;font-size:12px;color:var(--mute);margin-top:14px}
+.lg-foot a{color:var(--g6);font-weight:600;cursor:pointer}
+
+/* ================= TICKER ================= */
+.ticker{overflow:hidden;white-space:nowrap;background:var(--g8);color:#e5f1e8;font-size:13px;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:40px;z-index:2}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--g8),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--g8),transparent)}
+.ticker-in{display:inline-flex;gap:34px;padding:9px 0;animation:marq 45s linear infinite}
+.ticker:hover .ticker-in{animation-play-state:paused}
+.ticker-in span{display:inline-flex;align-items:center;gap:8px}
+.ticker-in b{color:var(--a4)}
+.ticker-in i{width:6px;height:6px;border-radius:50%;background:var(--a5);display:inline-block}
+@keyframes marq{to{transform:translateX(-50%)}}
+.lg-hero .ticker{border-radius:12px;background:rgba(0,0,0,.25)}
+.lg-hero .ticker::before{background:linear-gradient(90deg,rgba(18,38,25,1),transparent)}
+.lg-hero .ticker::after{background:linear-gradient(-90deg,rgba(18,38,25,1),transparent)}
+
+/* ================= APP SHELL ================= */
+#app{min-height:100vh;min-height:100dvh}
+.shell{display:grid;grid-template-columns:1fr;min-height:100vh;min-height:100dvh}
+@media(min-width:960px){.shell{grid-template-columns:250px 1fr}}
+.side{display:none}
+@media(min-width:960px){
+  .side{display:flex;flex-direction:column;gap:6px;background:var(--g8);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh}
+  .side .brand{padding:4px 8px 18px}
+  .side .nav-i{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:#cfe5d4;font-weight:600;font-size:14.5px;transition:.2s;text-align:left;width:100%}
+  .side .nav-i:hover{background:rgba(255,255,255,.06);color:#fff}
+  .side .nav-i.on{background:linear-gradient(90deg,var(--a5),var(--a6));color:#24160a;box-shadow:0 10px 20px -12px rgba(224,154,53,.9)}
+  .side .nav-i .ni{font-size:18px;width:22px;text-align:center}
+  .side .spacer{flex:1}
+  .side .me{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.06)}
+}
+.avatar{width:38px;height:38px;border-radius:12px;background:var(--a5);color:#24160a;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:rgba(247,241,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+@media(min-width:960px){.top-row{padding:14px 28px}}
+.top-row .brand svg{width:34px;height:34px}
+.top-row .brand b{font-size:18px;color:var(--g8)}
+.top-row .brand small{color:var(--a7)}
+@media(min-width:960px){.top-row .brand{display:none}}
+.top-title{display:none}
+@media(min-width:960px){.top-title{display:block}.top-title h1{font-family:var(--disp);font-size:24px;color:var(--g8)}.top-title p{font-size:13px;color:var(--mute)}}
+.top-act{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;position:relative;font-size:18px;transition:.2s}
+.icon-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.icon-btn .dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--cream)}
+.role-chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--a2);color:var(--a7);white-space:nowrap}
+@media(max-width:420px){.role-chip{display:none}}
+.content{padding:16px 16px calc(var(--nav-h) + 30px + env(safe-area-inset-bottom));width:100%;max-width:1240px;margin:0 auto}
+@media(min-width:960px){.content{padding:26px 28px 60px}}
+.view{animation:viewIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.m-title{margin:4px 0 14px}
+.m-title h1{font-family:var(--disp);font-size:clamp(24px,6vw,30px);color:var(--g8)}
+.m-title p{color:var(--mute);font-size:14px}
+@media(min-width:960px){.m-title{display:none}}
+
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:rgba(255,253,248,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));height:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+@media(min-width:960px){.bnav{display:none}}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);border-radius:14px;position:relative;transition:.2s}
+.bnav button .ni{font-size:20px;transition:.3s cubic-bezier(.2,.9,.3,1.5)}
+.bnav button.on{color:var(--g7)}
+.bnav button.on .ni{transform:translateY(-3px) scale(1.15)}
+.bnav button.on::before{content:"";position:absolute;top:-6px;width:28px;height:4px;border-radius:0 0 6px 6px;background:var(--a5)}
+
+/* ================= KOMPONEN ================= */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}
+.g4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.g4{grid-template-columns:repeat(4,1fr)}}
+.span2{grid-column:1/-1}
+@media(min-width:1100px){.lg-span2{grid-column:span 2}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 0 rgba(0,0,0,.02);transition:.25s;position:relative;overflow:hidden}
+.card.hov:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{font-size:16px;color:var(--g8);display:flex;align-items:center;gap:8px}
+.card .hint{font-size:12.5px;color:var(--mute)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.kpi{padding:16px}
+.kpi .lbl{font-size:12px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:6px}
+.kpi .val{font-family:var(--disp);font-size:clamp(22px,5.4vw,30px);font-weight:800;color:var(--g8);margin-top:4px;white-space:nowrap}
+.kpi .delta{font-size:12px;font-weight:700;color:var(--g5);margin-top:2px}
+.kpi .spark{position:absolute;right:-10px;bottom:-10px;font-size:58px;opacity:.08}
+.kpi.dark{background:linear-gradient(150deg,var(--g7),var(--g9));color:#fff;border:0}
+.kpi.dark .lbl{color:var(--g2)}.kpi.dark .val{color:var(--a4)}.kpi.dark .delta{color:var(--a2)}
+.kpi.amb{background:linear-gradient(150deg,var(--a4),var(--a6));border:0}
+.kpi.amb .lbl,.kpi.amb .delta{color:#4a2c05}.kpi.amb .val{color:#2b1a03}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--g1);color:var(--g6)}
+.tag.a{background:var(--a1);color:var(--a7)}
+.tag.r{background:#fde8e3;color:var(--red)}
+.tag.b{background:#e3f0f8;color:var(--blue)}
+.pill-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--g6)}
+.pill-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3cc068;box-shadow:0 0 0 0 rgba(60,192,104,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(60,192,104,0)}100%{box-shadow:0 0 0 0 rgba(60,192,104,0)}}
+
+/* hero carousel */
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:200px;color:#fff;background:var(--g8)}
+@media(min-width:700px){.hero{min-height:240px}}
+.slide{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transform:scale(1.04);transition:opacity .8s,transform 1.2s}
+@media(min-width:700px){.slide{padding:30px 34px;max-width:70%}}
+.slide.on{opacity:1;transform:none}
+.slide h2{font-family:var(--disp);font-size:clamp(22px,5.6vw,34px);max-width:420px}
+.slide p{font-size:14px;color:#e6f1e9;max-width:420px;margin-top:6px}
+.slide .tag{align-self:flex-start;margin-bottom:10px;background:rgba(255,255,255,.15);color:#fff}
+.hero-art{position:absolute;right:-10px;top:50%;transform:translateY(-50%);width:min(46%,320px);opacity:.95}
+@media(max-width:699px){.hero-art{opacity:.22;right:-30px}}
+.dots{position:absolute;top:18px;right:18px;display:flex;gap:6px;z-index:3}
+.dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.35);transition:.3s;cursor:pointer}
+.dots i.on{width:22px;background:var(--a4)}
+
+/* products */
+.prod{display:flex;flex-direction:column;padding:0}
+.prod .pimg{height:150px;display:grid;place-items:center;position:relative;overflow:hidden}
+.prod .pimg svg{width:96px;height:120px;transition:.4s cubic-bezier(.2,.9,.3,1.3)}
+.prod:hover .pimg svg{transform:translateY(-6px) rotate(-4deg) scale(1.05)}
+.prod .pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .pbody b{font-size:15px}
+.prod .pbody .desc{font-size:12.5px;color:var(--mute);flex:1}
+.prod .price{font-family:var(--disp);font-size:20px;color:var(--g8);font-weight:800}
+.prod .price small{font-family:var(--font);font-size:12px;color:var(--mute);font-weight:500}
+.prod .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pbadge{position:absolute;top:12px;left:12px}
+.add{width:40px;height:40px;border-radius:12px;background:var(--g7);color:#fff;font-size:22px;display:grid;place-items:center;transition:.2s}
+.add:hover{background:var(--a6);transform:rotate(90deg)}
+
+/* chips filter */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;transition:.2s}
+.chip.on{background:var(--g8);color:#fff;border-color:var(--g8)}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:clamp(14px,5vw,40px);height:220px;padding:10px 6px 0;border-bottom:1.5px solid var(--line)}
+.bar-g{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar-stack{width:min(100%,74px);display:flex;flex-direction:column-reverse;border-radius:10px 10px 0 0;overflow:hidden;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-stack i{display:block;width:100%}
+.bar-g b{font-size:12.5px;color:var(--g8);font-weight:800;white-space:nowrap}
+.bar-x{display:flex;gap:clamp(14px,5vw,40px);padding:8px 6px 0}
+.bar-x span{flex:1;text-align:center;font-size:12px;color:var(--mute);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* progress */
+.prog{height:9px;background:var(--g1);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g5),var(--g4));border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.prog.a i{background:linear-gradient(90deg,var(--a6),var(--a4))}
+.prog.r i{background:linear-gradient(90deg,#b83f2c,var(--red))}
+
+/* list */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.li:last-child{border-bottom:0}
+.li .lic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0;background:var(--g1)}
+.li .lt{flex:1;min-width:0}
+.li .lt b{display:block;font-size:14px}
+.li .lt span{font-size:12.5px;color:var(--mute)}
+.li .lr{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .tl-fill{position:absolute;left:9px;top:6px;width:2px;height:0;background:linear-gradient(var(--a5),var(--g5));transition:height 2.4s ease}
+.tl-i{position:relative;padding:0 0 16px;opacity:.35;transition:opacity .4s}
+.tl-i.on{opacity:1}
+.tl-i::before{content:"";position:absolute;left:-23px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:.4s}
+.tl-i.on::before{border-color:var(--a5);background:var(--a4);box-shadow:0 0 0 5px rgba(224,154,53,.18)}
+.tl-i b{font-size:14px;display:block}
+.tl-i span{font-size:12.5px;color:var(--mute)}
+
+/* scanner */
+.scan{position:relative;width:min(100%,260px);aspect-ratio:1;margin:0 auto;border-radius:22px;background:#0f1d14;overflow:hidden;display:grid;place-items:center}
+.scan .qr{width:62%;opacity:.9}
+.scan .corner{position:absolute;width:34px;height:34px;border:4px solid var(--a4)}
+.scan .c1{top:14px;left:14px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.scan .c2{top:14px;right:14px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.scan .c3{bottom:14px;left:14px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.scan .c4{bottom:14px;right:14px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.scan .laser{position:absolute;left:10%;right:10%;height:3px;background:var(--a4);box-shadow:0 0 18px 4px rgba(242,185,92,.7);top:15%;animation:laser 1.6s ease-in-out infinite alternate}
+@keyframes laser{to{top:85%}}
+.scan.idle .laser{display:none}
+
+/* flow */
+.flow svg{width:100%;height:auto}
+.flow .fl-path{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:6 7}
+.flow .node rect{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.flow .node text{font-family:var(--font);font-size:12px;fill:var(--ink);font-weight:700}
+.flow .node .sm{font-size:10.5px;fill:var(--mute);font-weight:500}
+
+/* range */
+.field input[type=range]{padding:0;border:0;height:8px;box-shadow:none;margin:10px 0 4px}
+.flow{overflow-x:auto}
+.flow svg{min-width:600px}
+.flow::-webkit-scrollbar{height:6px}.flow::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--a5) var(--p,50%),var(--g1) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--a6);box-shadow:var(--shadow);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--a6);cursor:pointer}
+
+.big-num{font-family:var(--disp);font-weight:800;font-size:clamp(30px,8vw,44px);color:var(--g8);line-height:1}
+.muted{color:var(--mute)}
+.sm{font-size:12.5px}
+.mt{margin-top:14px}.mt-s{margin-top:8px}.mb{margin-bottom:14px}
+.flex{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+
+/* map */
+.map{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#e3efdf,#cfe2c9)}
+.map svg{width:100%;height:auto}
+.pin{cursor:pointer}
+.pin circle.pulse{animation:pinpulse 2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pinpulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(15,34,22,.45);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:61;background:var(--paper);box-shadow:var(--shadow-l);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;left:0;right:0;bottom:0;max-height:88vh;border-radius:24px 24px 0 0;transform:translateY(105%)}
+.drawer:not(.on){visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.drawer.on{transform:none}
+@media(min-width:760px){.drawer{left:auto;top:0;bottom:0;width:420px;max-height:none;border-radius:24px 0 0 24px;transform:translateX(105%)}}
+.drawer .dh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer .dh h3{font-family:var(--disp);font-size:20px}
+.drawer .db{padding:10px 20px;overflow:auto;flex:1}
+.drawer .df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:8px auto 0}
+@media(min-width:760px){.grab{display:none}}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--g1);font-weight:800}
+
+/* toast */
+#toasts{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(92vw,380px);pointer-events:none}
+.toast{background:var(--g8);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:var(--shadow-l);font-size:14px;display:flex;gap:10px;align-items:center;animation:toastIn .45s cubic-bezier(.2,.9,.3,1.3)}
+.toast.out{animation:toastOut .35s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-20px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-14px)}}
+
+/* helper maskot */
+#helper{position:fixed;right:14px;bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+@media(min-width:960px){#helper{bottom:22px;right:24px}}
+#helper .mascot{width:74px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25));transition:transform .3s}
+#helper .mascot:hover{transform:scale(1.08) rotate(-4deg)}
+@media(min-width:960px){#helper .mascot{width:96px}}
+#helper .hb{pointer-events:auto;background:#fff;border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:13px;max-width:220px;box-shadow:var(--shadow-l);margin-bottom:46px;transition:.3s;transform-origin:bottom right}
+#helper .hb.hide{opacity:0;transform:scale(.6);pointer-events:none}
+#helper .hb b{color:var(--a7)}
+
+/* confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+
+/* success modal */
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.3s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal-c{background:var(--paper);border-radius:24px;padding:26px;max-width:380px;width:100%;text-align:center;box-shadow:var(--shadow-l);transform:scale(.8);transition:.4s cubic-bezier(.2,.9,.3,1.4)}
+.modal.on .modal-c{transform:none}
+.modal-c .mascot{width:120px;margin:0 auto 6px}
+.modal-c h3{font-family:var(--disp);font-size:22px;color:var(--g8)}
+.modal-c p{color:var(--mute);font-size:14px;margin:6px 0 16px}
+
+/* compare before after */
+.ba{position:relative;height:180px;border-radius:16px;overflow:hidden;user-select:none;touch-action:none}
+.ba .side-a,.ba .side-b{position:absolute;inset:0}
+.ba .side-b{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-2px);box-shadow:0 0 10px rgba(0,0,0,.3)}
+.ba .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--g7);box-shadow:var(--shadow)}
+.ba .lab{position:absolute;bottom:10px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dn{font-size:11px;color:var(--mute);font-weight:700}
+.cal .d{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);position:relative}
+.cal .d.pk{background:var(--a1);border-color:var(--a4);color:var(--a7)}
+.cal .d.pk::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--a5)}
+.cal .d.today{background:var(--g8);color:#fff;border-color:var(--g8)}
+.cal .d.mute{opacity:.3}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SYMBOLS: LOGO & MASKOT ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gDrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c46c"/><stop offset="1" stop-color="#c9791b"/></linearGradient>
+    <linearGradient id="gMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9a69"/><stop offset="1" stop-color="#2f5d3b"/></linearGradient>
+    <linearGradient id="gNut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7cf86"/><stop offset=".6" stop-color="#e6a346"/><stop offset="1" stop-color="#c47a1c"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <path d="M12 78 50 20 88 78Z" fill="url(#gMtn)"/>
+      <path d="M50 20 62 38 56 36 50 42 44 36 38 38Z" fill="#cfe5d4" opacity=".85"/>
+      <path d="M50 30C50 30 33 51 33 61a17 17 0 0 0 34 0C67 51 50 30 50 30Z" fill="url(#gDrop)"/>
+      <path d="M45 58c-3 4-2 9 3 10" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <rect x="10" y="78" width="80" height="6" rx="3" fill="#8a6a2a"/>
+    </symbol>
+    <symbol id="mascot" viewBox="0 0 120 150">
+      <ellipse cx="60" cy="143" rx="30" ry="5" fill="#000" opacity=".15"/>
+      <g class="bob">
+        <!-- kaki -->
+        <path d="M48 118v14M72 118v14" stroke="#7a4a10" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="46" cy="133" rx="8" ry="4" fill="#2f5d3b"/><ellipse cx="74" cy="133" rx="8" ry="4" fill="#2f5d3b"/>
+        <!-- lengan kiri pegang tetes -->
+        <path d="M30 86c-10 4-14 12-12 20" stroke="#c47a1c" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M17 100c0 0-8 10-8 15a8 8 0 0 0 16 0c0-5-8-15-8-15Z" fill="#f2b95c" stroke="#9c5f12" stroke-width="1.5"/>
+        <!-- badan biji mete (bentuk ginjal) -->
+        <path d="M64 30c26 2 34 30 26 56-7 22-26 38-44 34-15-3-20-16-14-27 4-8 12-10 12-20 0-9-10-13-10-24 0-12 14-20 30-19Z" fill="url(#gNut)" stroke="#9c5f12" stroke-width="2"/>
+        <path d="M72 40c10 6 14 20 10 34" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/>
+        <!-- helm daun / tunas -->
+        <g class="sprout"><path d="M58 31c-2-10 2-18 10-22 1 9-3 16-10 22Z" fill="#427a52"/><path d="M58 31c-6-6-14-6-20-2 6 5 14 5 20 2Z" fill="#6aa67a"/></g>
+        <!-- wajah -->
+        <g class="blink"><ellipse cx="56" cy="62" rx="5" ry="6.5" fill="#1c2a21"/><ellipse cx="74" cy="60" rx="5" ry="6.5" fill="#1c2a21"/>
+        <circle cx="58" cy="59.5" r="1.8" fill="#fff"/><circle cx="76" cy="57.5" r="1.8" fill="#fff"/></g>
+        <ellipse cx="49" cy="73" rx="5" ry="3" fill="#e8735a" opacity=".45"/><ellipse cx="82" cy="70" rx="5" ry="3" fill="#e8735a" opacity=".45"/>
+        <path d="M59 74c4 5 11 5 14-1" stroke="#1c2a21" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- lengan kanan melambai -->
+        <g class="arm-r"><path d="M86 90c10-4 16-12 16-22" stroke="#c47a1c" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="102" cy="66" r="5" fill="#e6a346" stroke="#9c5f12" stroke-width="1.5"/></g>
+        <!-- sarung tangan hijau (alat pelindung) di tangan kiri -->
+        <circle cx="29" cy="87" r="0" fill="none"/>
+      </g>
+    </symbol>
+    <!-- botol produk -->
+    <symbol id="bottle" viewBox="0 0 80 110">
+      <rect x="30" y="4" width="20" height="12" rx="3" fill="#2a5636"/>
+      <path d="M26 16h28v10c10 4 16 12 16 24v48a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V50c0-12 6-20 16-24Z" fill="url(#gDrop)" stroke="#9c5f12" stroke-width="1.5"/>
+      <rect x="14" y="54" width="52" height="34" rx="6" fill="#16301f"/>
+      <use href="#logo" x="18" y="57" width="16" height="16"/>
+      <rect x="37" y="60" width="24" height="4" rx="2" fill="#f2b95c"/><rect x="37" y="67" width="18" height="3" rx="1.5" fill="#cfe5d4"/>
+      <rect x="20" y="76" width="18" height="8" fill="#fff" rx="1"/><path d="M22 78h3v3h-3zM27 78h2v2h-2zM31 79h4v3h-4zM24 82h6v1h-6z" fill="#16301f"/>
+      <path d="M18 30c-2 6-2 14-2 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    </symbol>
+    <symbol id="jerry" viewBox="0 0 80 110">
+      <path d="M14 22h40l12 12v66a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6Z" fill="#c47a1c" stroke="#7a4a10" stroke-width="1.5"/>
+      <rect x="20" y="10" width="16" height="12" rx="3" fill="#2a5636"/><path d="M44 14h14v10H44z" fill="none" stroke="#7a4a10" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="14" y="44" width="46" height="40" rx="6" fill="#16301f"/><use href="#logo" x="18" y="48" width="18" height="18"/>
+      <rect x="38" y="52" width="18" height="4" rx="2" fill="#f2b95c"/><text x="37" y="78" font-family="sans-serif" font-weight="800" font-size="10" fill="#fff">5 L</text>
+    </symbol>
+    <symbol id="drum" viewBox="0 0 80 110">
+      <rect x="12" y="14" width="56" height="88" rx="8" fill="#3b4a40"/><rect x="12" y="34" width="56" height="5" fill="#2a352e"/><rect x="12" y="76" width="56" height="5" fill="#2a352e"/>
+      <ellipse cx="40" cy="14" rx="28" ry="6" fill="#56685c"/><rect x="22" y="46" width="36" height="22" rx="4" fill="#f2b95c"/><text x="27" y="61" font-family="sans-serif" font-weight="800" font-size="9" fill="#16301f">TEKNIS</text>
+    </symbol>
+    <symbol id="briket" viewBox="0 0 80 110">
+      <path d="M10 40h60l-6 62H16Z" fill="#c9a774" stroke="#8a6a2a" stroke-width="1.5"/>
+      <path d="M10 40l8-10h44l8 10" fill="#b48f58"/>
+      <g fill="#2b2b2b"><rect x="18" y="18" width="14" height="14" rx="3" transform="rotate(-8 25 25)"/><rect x="34" y="14" width="14" height="14" rx="3"/><rect x="48" y="20" width="14" height="14" rx="3" transform="rotate(10 55 27)"/></g>
+      <g fill="#555"><rect x="22" y="20" width="4" height="4" rx="1"/><rect x="38" y="17" width="4" height="4" rx="1"/></g>
+      <rect x="20" y="56" width="40" height="26" rx="4" fill="#16301f"/><text x="27" y="73" font-family="sans-serif" font-weight="800" font-size="10" fill="#f2b95c">GIRI</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ SPLASH ============ -->
+<div id="splash" role="dialog" aria-label="Memuat GIRILAKA">
+  <canvas id="sp-canvas"></canvas>
+  <button class="sp-skip" id="sp-skip">Lewati ›</button>
+  <div class="sp-center">
+    <svg class="sp-logo" viewBox="0 0 100 100" aria-hidden="true">
+      <path class="mtnfill" d="M12 78 50 20 88 78Z" fill="url(#gMtn)"/>
+      <path class="mtn" d="M12 78 50 20 88 78Z" fill="none" stroke="#6aa67a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="mtnfill" d="M50 20 62 38 56 36 50 42 44 36 38 38Z" fill="#cfe5d4" opacity=".85"/>
+      <g class="drop"><path d="M50 30C50 30 33 51 33 61a17 17 0 0 0 34 0C67 51 50 30 50 30Z" fill="url(#gDrop)"/></g>
+      <path class="shine" d="M45 58c-3 4-2 9 3 10" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <rect class="base" x="10" y="78" width="80" height="6" rx="3" fill="#8a6a2a"/>
+    </svg>
+    <div class="sp-word" id="sp-word"></div>
+    <div class="sp-tag">Cangkang Mete · Pelindung Kayu · Briket</div>
+    <div class="sp-load">
+      <div class="sp-bar"><i id="sp-bar"></i></div>
+      <div class="sp-fact" id="sp-fact">Menyiapkan pabrik mini di Wonogiri…</div>
+    </div>
+  </div>
+  <svg class="sp-mascot mascot" viewBox="0 0 120 150"><use href="#mascot"/></svg>
+  <div class="sp-credit">E2BC Vol. 2 2026 · Sustainable Business · Prototype</div>
+</div>
+<div id="wipe"></div>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="hidden">
+  <div class="lg-hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="brand"><svg><use href="#logo"/></svg><div><b>GIRILAKA</b><small>Ekonomi sirkular Wonogiri</small></div></div>
+    <div class="lg-copy">
+      <h1>Cangkang mete yang dulu dibakar, kini <em>melindungi kayu</em> Solo Raya.</h1>
+      <p>Satu aplikasi untuk pembeli, perajin pemasok cangkang, toko mitra, dan tim produksi. Setiap kemasan dapat dilacak sampai desa asal cangkangnya.</p>
+    </div>
+    <div class="lg-stage">
+      <svg class="mascot" viewBox="0 0 120 150"><use href="#mascot"/></svg>
+      <div class="bubble" id="lg-bubble">Halo! Aku <b>Si Mete</b>, pemandu GIRILAKA. Pilih peranmu dulu, ya!</div>
+    </div>
+    <div class="lg-stats">
+      <div><b data-count="180" data-suf=" ton">0</b><span>cangkang dialihkan di tahun ke-3</span></div>
+      <div><b data-count="41.6" data-dec="1" data-suf=" t">0</b><span>CO₂e dihindari per tahun</span></div>
+      <div><b data-count="40">0</b><span>perajin mitra pemasok</span></div>
+    </div>
+    <div class="ticker"><div class="ticker-in" id="tk-login"></div></div>
+  </div>
+
+  <div class="lg-panel">
+    <form class="card-login" id="lg-form" autocomplete="off">
+      <h2>Masuk ke GIRILAKA</h2>
+      <p class="sub">Pilih peran untuk melihat tampilan yang berbeda.</p>
+      <div class="roles" id="roles"></div>
+      <div class="field"><label for="lg-name">Nama</label><input id="lg-name" value="Arivianto" placeholder="Nama kamu"></div>
+      <div class="field"><label for="lg-pass">Kata sandi</label><input id="lg-pass" type="password" value="girilaka2026"></div>
+      <button class="btn btn-p btn-w" type="submit" id="lg-go">Masuk sebagai <span id="lg-role-n">Pembeli</span> →</button>
+      <p class="lg-foot">Ini prototype: semua data adalah simulasi. <a id="lg-replay">Putar ulang intro</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="app" class="hidden">
+  <div class="shell">
+    <aside class="side" id="side"></aside>
+    <div class="main">
+      <header class="top">
+        <div class="top-row">
+          <div class="brand"><svg><use href="#logo"/></svg><div><b>GIRILAKA</b><small id="brand-sub">Pembeli</small></div></div>
+          <div class="top-title"><h1 id="tt-h">Beranda</h1><p id="tt-p"></p></div>
+          <div class="top-act">
+            <span class="role-chip" id="role-chip">🛒 Pembeli</span>
+            <button class="icon-btn" id="btn-cart" aria-label="Keranjang">🛒<span class="dot hidden" id="cart-dot">0</span></button>
+            <button class="icon-btn" id="btn-notif" aria-label="Notifikasi">🔔<span class="dot">3</span></button>
+            <button class="icon-btn" id="btn-out" aria-label="Keluar" title="Ganti peran">⇄</button>
+          </div>
+        </div>
+        <div class="ticker"><div class="ticker-in" id="tk-app"></div></div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+  <nav class="bnav" id="bnav"></nav>
+  <div id="helper"><div class="hb" id="hb"></div><svg class="mascot" id="helper-m" viewBox="0 0 120 150"><use href="#mascot"/></svg></div>
+</section>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang">
+  <div class="grab"></div>
+  <div class="dh"><h3>Keranjang</h3><button class="icon-btn" id="dr-x">✕</button></div>
+  <div class="db" id="dr-body"></div>
+  <div class="df" id="dr-foot"></div>
+</aside>
+<div class="modal" id="modal"><div class="modal-c" id="modal-c"></div></div>
+<div id="toasts"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =========================================================
+   GIRILAKA · Prototype Aplikasi (data simulasi)
+   Angka mengacu pada proposal E2BC Vol. 2 2026
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const fmt=(n,d=0)=>Number(n).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- DATA ---------- */
+const PRODUCTS=[
+ {id:"p250",cat:"pelindung",name:"LAKA Pelindung Kayu 250 ml",price:17500,unit:"botol",art:"bottle",bg:"#fdf3e1",badge:"Coba dulu",desc:"Ukuran coba untuk satu kursi atau rak bambu."},
+ {id:"p1",cat:"pelindung",name:"LAKA Pelindung Kayu 1 L",price:60000,unit:"liter",art:"bottle",bg:"#ebf5ee",badge:"Terlaris",desc:"Pelapis, penahan air, dan pelindung permukaan kayu serta bambu dalam satu kemasan."},
+ {id:"p5",cat:"pelindung",name:"LAKA Pelindung Kayu 5 L",price:250000,unit:"jeriken",art:"jerry",bg:"#fbe3b8",badge:"Hemat",desc:"Untuk kandang, gazebo, dan perahu. Jeriken dapat diisi ulang."},
+ {id:"pr5",cat:"pelindung",name:"Isi Ulang 5 L",price:240000,unit:"isi ulang",art:"jerry",bg:"#cfe5d4",badge:"Sirkular",desc:"Bawa jeriken lama, hemat Rp10.000 dan kurangi sampah kemasan."},
+ {id:"tk",cat:"teknis",name:"LAKA Teknis (curah)",price:11000,unit:"kg",art:"drum",bg:"#e3ebe5",badge:"B2B",desc:"Minyak cangkang mete curah untuk pelapis, resin, dan bahan friksi. Potongan 5% kontrak triwulanan."},
+ {id:"br",cat:"briket",name:"Briket GIRI",price:4000,unit:"kg",art:"briket",bg:"#efe6d6",badge:"Energi",desc:"Arang padat dari bungkil sisa pres untuk pande besi, penyangrai, dan boiler kecil."}
+];
+const ROLES={
+ pembeli:{label:"Pembeli",icon:"🛒",bg:"#fbe3b8",desc:"Perajin bambu, peternak, nelayan",name:"Pak Darmo",
+   nav:[["home","🏠","Beranda"],["shop","🛍️","Katalog"],["trace","📷","Lacak QR"],["orders","📦","Pesanan"]]},
+ mitra:{label:"Mitra Perajin",icon:"🥜",bg:"#cfe5d4",desc:"Pemasok cangkang mete",name:"Bu Sri (Ngadirojo)",
+   nav:[["mhome","🏠","Beranda"],["setor","⚖️","Setor"],["jadwal","🚚","Jemput"],["bayar","💰","Bayaran"]]},
+ toko:{label:"Toko & Industri",icon:"🏪",bg:"#e3f0f8",desc:"Toko mitra dan pembeli B2B",name:"TB Sumber Rejeki",
+   nav:[["thome","🏠","Beranda"],["stok","📊","Stok"],["grosir","🧾","Order"],["kontrak","🤝","Kontrak"]]},
+ admin:{label:"Tim GIRILAKA",icon:"🏭",bg:"#16301f",desc:"Dasbor produksi dan dampak",name:"Arivianto",
+   nav:[["dash","📈","Dasbor"],["prod","⚙️","Produksi"],["impact","🌿","Dampak"],["fin","💹","Keuangan"]]}
+};
+const TICKER=[
+ ["🥜","Cangkang dibeli dari perajin","Rp400/kg"],["🌿","Target cangkang dialihkan","60 → 120 → 180 ton"],
+ ["🛢️","LAKA Pelindung Kayu","Rp60.000/liter"],["🔥","Briket GIRI","Rp4.000/kg"],
+ ["🌍","Emisi dihindari tahun 3","41,6 ton CO₂e"],["🧤","Dana Sarung Tangan Pengupas","1% pendapatan"],
+ ["🏪","Toko mitra tahun 3","40 toko Solo Raya"],["📈","IRR proyek","72,6%"],["🚚","Jemput berikutnya","Kamis · Jatisrono"],
+ ["♻️","Jeriken isi ulang","hemat Rp10.000"],["🐐","Kandang terlindungi bulan ini","128 kandang"]
+];
+const TIPS={
+ home:"Geser foto <b>sebelum–sesudah</b> untuk melihat efek LAKA pada bambu.",
+ shop:"Beli 5 L lalu <b>isi ulang</b> berikutnya hanya Rp240.000.",
+ trace:"Ketik kode <b>GL-2601-NGD</b> atau tekan Pindai untuk melacak cangkang.",
+ orders:"Pesananmu sedang <b>dikirim</b> dari Wonogiri. Tunggu, ya!",
+ mhome:"Cangkangmu dihargai <b>Rp400/kg</b> dan dijemput gratis.",
+ setor:"Geser slider untuk menghitung bayaran setoran cangkang.",
+ jadwal:"Tanggal bertitik oranye adalah <b>jadwal jemput</b>.",
+ bayar:"1% pendapatan GIRILAKA kembali sebagai <b>sarung tangan</b> pengupas.",
+ thome:"Harga toko mitra <b>Rp45.000/L</b>, jual eceran Rp60.000.",
+ stok:"Stok di bawah 30% akan ditandai merah. Pesan ulang sebelum habis!",
+ grosir:"Tambah jumlah untuk melihat total pesanan grosir.",
+ kontrak:"Kontrak triwulanan LAKA Teknis dapat <b>potongan 5%</b>.",
+ dash:"Pendapatan tahun 3 ditargetkan <b>Rp1,02 miliar</b>.",
+ prod:"Titik oranye adalah cangkang yang sedang mengalir di jalur produksi.",
+ impact:"Ketuk pin desa untuk melihat setoran cangkangnya.",
+ fin:"Geser penurunan harga. NPV tetap positif sampai turun <b>14%</b>."
+};
+
+/* ---------- STATE ---------- */
+const S={role:"pembeli",view:"home",cart:{},orders:[{id:"GL-0412",items:"LAKA 1 L × 2",total:120000,step:2}],
+  setor:[{d:"28 Nov",kg:320,v:"Ngadirojo"},{d:"21 Nov",kg:280,v:"Ngadirojo"},{d:"14 Nov",kg:350,v:"Ngadirojo"}],
+  grosir:{p1:24,tk:0,br:50}};
+
+/* =========================================================
+   SPLASH
+   ========================================================= */
+(function splash(){
+  const word="GIRILAKA";
+  $("#sp-word").innerHTML=[...word].map((c,i)=>`<span class="${i>=4?'amb':''}" style="animation-delay:${1.7+i*.08}s">${c}</span>`).join("");
+  // partikel tetes minyak & daun
+  const cv=$("#sp-canvas"),ctx=cv.getContext("2d");let W,H,parts=[],alive=true;
+  const resize=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio};resize();addEventListener("resize",resize);
+  for(let i=0;i<46;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*3+1.2)*devicePixelRatio,s:(Math.random()*.6+.2)*devicePixelRatio,a:Math.random()*.5+.2,c:Math.random()<.6?"242,185,92":"106,166,122"});
+  (function loop(){if(!alive)return;ctx.clearRect(0,0,W,H);
+    for(const p of parts){p.y-=p.s;p.x+=Math.sin(p.y/60)*.3;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+      ctx.beginPath();ctx.fillStyle=`rgba(${p.c},${p.a})`;ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+    requestAnimationFrame(loop)})();
+  const facts=["Menyiapkan pabrik mini di Wonogiri…","Menjemput cangkang dari Ngadirojo & Jatisrono…","Mengepres cangkang: rendemen minyak 18%…","Memanaskan minyak 140–160 °C agar aman di kulit…","Mencetak Briket GIRI dari bungkil sisa pres…","Siap! Selamat datang di GIRILAKA."];
+  let pct=0,fi=0,done=false;const bar=$("#sp-bar"),fact=$("#sp-fact");
+  const tick=setInterval(()=>{pct=Math.min(100,pct+Math.random()*6+2.2);bar.style.width=pct+"%";
+    const nfi=Math.min(facts.length-1,Math.floor(pct/100*facts.length));
+    if(nfi!==fi){fi=nfi;fact.style.opacity=0;setTimeout(()=>{fact.textContent=facts[fi];fact.style.opacity=1},200)}
+    if(pct>=100){clearInterval(tick);setTimeout(finish,700)}},150);
+  function finish(){if(done)return;done=true;clearInterval(tick);const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
+    setTimeout(()=>{$("#splash").classList.add("hidden");alive=false;showLogin()},520)}
+  $("#sp-skip").onclick=finish;
+  window.replaySplash=()=>{location.reload()};
+})();
+
+/* =========================================================
+   TICKER & COUNTER
+   ========================================================= */
+function fillTicker(el){const one=TICKER.map(t=>`<span><i></i>${t[0]} ${t[1]} <b>${t[2]}</b></span>`).join("");el.innerHTML=one+one}
+fillTicker($("#tk-login"));fillTicker($("#tk-app"));
+function countUp(root=document){
+  $$("[data-count]",root).forEach(el=>{const to=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,pre=el.dataset.pre||"",suf=el.dataset.suf||"";
+    const t0=performance.now(),dur=1400;
+    (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)})(t0)})
+}
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+function showLogin(){
+  $("#login").classList.remove("hidden");$("#app").classList.add("hidden");
+  $("#roles").innerHTML=Object.entries(ROLES).map(([k,r])=>`<button type="button" class="role ${k===S.role?'on':''}" data-r="${k}">
+    <div class="ic" style="background:${r.bg}">${r.icon}</div><b>${r.label}</b><span>${r.desc}</span></button>`).join("");
+  $$(".role").forEach(b=>b.onclick=()=>{S.role=b.dataset.r;$$(".role").forEach(x=>x.classList.toggle("on",x===b));
+    $("#lg-role-n").textContent=ROLES[S.role].label;$("#lg-name").value=ROLES[S.role].name;
+    const msg={pembeli:"Mau melindungi kandang atau bambu? Ayo lihat katalog <b>LAKA</b>!",mitra:"Cangkangmu jangan dibakar lagi. Kami <b>beli & jemput</b>!",toko:"Titip jual LAKA di tokomu, <b>margin Rp15.000/L</b>.",admin:"Siap pantau produksi dan <b>dampak sirkular</b>?"}[S.role];
+    const bb=$("#lg-bubble");bb.innerHTML=msg;bb.style.animation="none";void bb.offsetWidth;bb.style.animation=""});
+  $("#lg-role-n").textContent=ROLES[S.role].label;
+  countUp($("#login"));
+}
+$("#lg-form").onsubmit=e=>{e.preventDefault();ripple(e.submitter||$("#lg-go"),e);
+  const w=$("#wipe");w.style.background="var(--g8)";w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
+  setTimeout(()=>{ROLES[S.role].name=$("#lg-name").value||ROLES[S.role].name;enterApp()},500)};
+$("#lg-replay").onclick=()=>location.reload();
+function ripple(btn,e){const r=btn.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";const d=Math.max(r.width,r.height);
+  s.style.cssText=`width:${d}px;height:${d}px;left:${(e.clientX||r.left+r.width/2)-r.left-d/2}px;top:${(e.clientY||r.top+r.height/2)-r.top-d/2}px`;btn.appendChild(s);setTimeout(()=>s.remove(),600)}
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+function enterApp(){
+  $("#login").classList.add("hidden");$("#app").classList.remove("hidden");scrollTo(0,0);
+  const R=ROLES[S.role];
+  $("#brand-sub").textContent=R.label;$("#role-chip").textContent=R.icon+" "+R.label;
+  $("#btn-cart").classList.toggle("hidden",S.role!=="pembeli");
+  const navBtn=(n)=>`<button class="nav-i" data-v="${n[0]}"><span class="ni">${n[1]}</span>${n[2]}</button>`;
+  $("#side").innerHTML=`<div class="brand"><svg><use href="#logo"/></svg><div><b>GIRILAKA</b><small>${R.label}</small></div></div>
+    ${R.nav.map(navBtn).join("")}<div class="spacer"></div>
+    <div class="me"><div class="avatar">${R.name[0]}</div><div style="min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${R.name}</b><span style="font-size:12px;color:#cfe5d4">${R.label}</span></div></div>
+    <button class="nav-i" id="side-out"><span class="ni">⇄</span>Ganti peran</button>`;
+  $("#bnav").innerHTML=R.nav.map(n=>`<button data-v="${n[0]}"><span class="ni">${n[1]}</span>${n[2]}</button>`).join("");
+  $$("[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
+  $("#side-out").onclick=logout;
+  go(R.nav[0][0]);updateCart();
+}
+function logout(){const w=$("#wipe");w.style.background="var(--a5)";w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(showLogin,500)}
+$("#btn-out").onclick=logout;
+$("#btn-notif").onclick=()=>toast("🔔","Truk jemput cangkang berangkat ke Jatisrono pukul 08.00");
+
+const TITLES={home:["Beranda","Pelindung kayu alami dari cangkang mete"],shop:["Katalog","Tiga produk dari satu bahan"],trace:["Lacak Jejak Cangkang","Pindai QR di kemasan"],orders:["Pesanan Saya","Status pengiriman"],
+ mhome:["Beranda Mitra","Cangkangmu jadi penghasilan"],setor:["Setor Cangkang","Hitung bayaran setoran"],jadwal:["Jadwal Jemput","Truk GIRILAKA datang ke desamu"],bayar:["Bayaran & Manfaat","Riwayat pembayaran transparan"],
+ thome:["Beranda Toko","Titip jual & pembelian B2B"],stok:["Stok Titip Jual","Pantau stok di tokomu"],grosir:["Order Grosir","Pesan ulang produk"],kontrak:["Kontrak Triwulanan","Pasokan LAKA Teknis untuk industri"],
+ dash:["Dasbor","Ringkasan usaha GIRILAKA"],prod:["Produksi","Alur cangkang menjadi produk"],impact:["Dampak Sirkular","Profit · People · Planet"],fin:["Keuangan & Kelayakan","Proyeksi 3 tahun"]};
+
+function go(v){S.view=v;$$("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  const [h,p]=TITLES[v];$("#tt-h").textContent=h;$("#tt-p").textContent=p;
+  const c=$("#content");c.innerHTML=`<div class="view"><div class="m-title"><h1>${h}</h1><p>${p}</p></div>${VIEWS[v]()}</div>`;
+  scrollTo({top:0,behavior:"smooth"});countUp(c);(AFTER[v]||(()=>{}))();animateBars(c);helper(TIPS[v]);
+  $$(".btn",c).forEach(b=>b.addEventListener("click",e=>ripple(b,e)));
+}
+function animateBars(root){requestAnimationFrame(()=>setTimeout(()=>{
+  $$(".prog i[data-w]",root).forEach(i=>i.style.width=i.dataset.w+"%");
+  $$(".bar-stack[data-h]",root).forEach(i=>i.style.height=i.dataset.h+"%")},80))}
+
+/* helper maskot */
+let hbT;function helper(msg){const hb=$("#hb");hb.classList.add("hide");clearTimeout(hbT);
+  setTimeout(()=>{hb.innerHTML=msg;hb.classList.remove("hide")},350);hbT=setTimeout(()=>hb.classList.add("hide"),7000)}
+$("#helper-m").onclick=()=>{const hb=$("#hb");if(hb.classList.contains("hide"))helper(TIPS[S.view]);else hb.classList.add("hide")};
+
+/* toast */
+function toast(ic,msg){const t=document.createElement("div");t.className="toast";t.innerHTML=`<span style="font-size:18px">${ic}</span><span>${msg}</span>`;
+  $("#toasts").appendChild(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),350)},2600)}
+
+/* confetti */
+function confetti(){const cv=$("#confetti"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#f2b95c","#e09a35","#427a52","#6aa67a","#fff3d6","#c47a1c"];
+  const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,r:Math.random()*6+4,c:cols[Math.random()*6|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
+  let n=0;(function f(){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore()});
+    if(++n<160)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})()}
+function modal(title,msg,btn="Oke"){$("#modal-c").innerHTML=`<svg class="mascot" viewBox="0 0 120 150"><use href="#mascot"/></svg><h3>${title}</h3><p>${msg}</p><button class="btn btn-p btn-w" id="m-ok">${btn}</button>`;
+  $("#modal").classList.add("on");$("#m-ok").onclick=()=>$("#modal").classList.remove("on");confetti()}
+
+/* =========================================================
+   KOMPONEN KECIL
+   ========================================================= */
+const prodArt=p=>`<svg viewBox="0 0 80 110"><use href="#${p.art}"/></svg>`;
+const kpi=(lbl,val,delta,cls="",ic="")=>`<div class="card kpi ${cls}"><div class="lbl">${lbl}</div><div class="val">${val}</div>${delta?`<div class="delta">${delta}</div>`:""}<div class="spark">${ic}</div></div>`;
+const prog=(w,cls="")=>`<div class="prog ${cls}"><i data-w="${w}"></i></div>`;
+
+/* =========================================================
+   VIEWS
+   ========================================================= */
+const VIEWS={
+/* ---------------- PEMBELI ---------------- */
+home:()=>`
+ <div class="hero" id="hero">
+   <div class="dots" id="hero-dots"><i class="on"></i><i></i><i></i></div>
+   <div class="slide on" style="background:linear-gradient(120deg,#16301f 30%,#2a5636)"><span class="tag">🛡️ Produk unggulan</span><h2>Satu kemasan, tiga fungsi.</h2><p>Melapisi, menahan air, dan melindungi permukaan kayu. Rp60.000 per liter.</p></div>
+   <div class="slide" style="background:linear-gradient(120deg,#7a4a10 20%,#c47a1c)"><span class="tag">🐐 Untuk peternak</span><h2>Kandang awet, tanpa oli bekas.</h2><p>Oli bekas tergolong limbah berbahaya. LAKA aman dipakai di sekitar ternak.</p></div>
+   <div class="slide" style="background:linear-gradient(120deg,#1d4a5c 20%,#2f7fb3)"><span class="tag">🚣 Waduk Gajah Mungkur</span><h2>Perahu nelayan tahan air lebih lama.</h2><p>Demonstrasi gratis di dermaga setiap bulan. Bawa perahumu!</p></div>
+   <svg class="hero-art" viewBox="0 0 120 150"><use href="#mascot"/></svg>
+ </div>
+ <div class="grid g4 mt">
+   ${kpi("🌿 Cangkang diselamatkan","<span data-count='18.4' data-dec='1' data-suf=' ton'>0</span>","bulan ini","dark","♻️")}
+   ${kpi("🛡️ Liter LAKA terjual","<span data-count='3000'>0</span>","target tahun 1","","🛢️")}
+   ${kpi("🌍 CO₂e dihindari","<span data-count='13.9' data-dec='1' data-suf=' t'>0</span>","tahun 1","","🌍")}
+   ${kpi("🧤 Pengupas dapat APD","<span data-count='119'>0</span>","orang · tahun 1","amb","🧤")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card">
+     <div class="card-head"><h3>🎋 Sebelum dan sesudah</h3><span class="tag a">Geser</span></div>
+     <div class="ba" id="ba">
+       <div class="side-a" style="background:repeating-linear-gradient(90deg,#b8a27a 0 26px,#a58e66 26px 30px)"><svg viewBox="0 0 300 180" preserveAspectRatio="none" style="width:100%;height:100%"><g fill="#6b5a3a" opacity=".55"><circle cx="40" cy="40" r="6"/><circle cx="90" cy="120" r="9"/><circle cx="200" cy="70" r="7"/><circle cx="250" cy="140" r="5"/><path d="M60 80q20 10 40-5" stroke="#5a4a2c" stroke-width="3" fill="none"/><path d="M150 140q30-10 50 6" stroke="#5a4a2c" stroke-width="3" fill="none"/></g></svg><span class="lab" style="left:10px">Bambu tanpa pelindung</span></div>
+       <div class="side-b" id="ba-b" style="background:repeating-linear-gradient(90deg,#b56a1e 0 26px,#8f4f12 26px 30px)"><div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.25),transparent 40%,rgba(255,255,255,.18) 60%,transparent)"></div><span class="lab" style="right:10px">Dilapisi LAKA</span></div>
+       <div class="handle" id="ba-h"></div>
+     </div>
+     <p class="hint mt-s">Simulasi visual. Uji ketahanan rayap mengacu SNI 7207:2014 di laboratorium mitra.</p>
+   </div>
+   <div class="card">
+     <div class="card-head"><h3>🧮 Butuh berapa liter?</h3><span class="pill-live">Kalkulator</span></div>
+     <div class="field"><label>Jenis permukaan</label><select id="calc-t"><option value="8">Bambu / gazebo (8 m²/L)</option><option value="6">Kandang kayu kasar (6 m²/L)</option><option value="7">Perahu kayu (7 m²/L)</option></select></div>
+     <div class="field"><label>Luas permukaan: <b id="calc-lv">40</b> m²</label><input type="range" id="calc-l" min="5" max="200" value="40"></div>
+     <div class="flex between wrap" style="background:var(--a1);border-radius:14px;padding:14px">
+       <div><div class="sm muted">Kebutuhan (2 lapis)</div><div class="big-num" id="calc-out">10 L</div></div>
+       <div style="text-align:right"><div class="sm muted">Perkiraan biaya</div><b id="calc-rp" style="font-size:18px;color:var(--a7)">Rp500.000</b><div class="sm muted" id="calc-s"></div></div>
+     </div>
+     <button class="btn btn-a btn-w mt" id="calc-buy">Masukkan ke keranjang</button>
+   </div>
+ </div>
+ <div class="card mt">
+   <div class="card-head"><h3>⭐ Produk pilihan</h3><button class="btn btn-g btn-s" data-goto="shop">Lihat semua →</button></div>
+   <div class="grid g3">${PRODUCTS.filter(p=>["p1","p5","br"].includes(p.id)).map(prodCard).join("")}</div>
+ </div>`,
+
+shop:()=>`
+ <div class="chips" id="chips"><button class="chip on" data-c="all">Semua</button><button class="chip" data-c="pelindung">🛡️ Pelindung Kayu</button><button class="chip" data-c="teknis">🛢️ LAKA Teknis</button><button class="chip" data-c="briket">🔥 Briket GIRI</button></div>
+ <div class="grid g3" id="plist">${PRODUCTS.map(prodCard).join("")}</div>
+ <div class="card mt" style="background:linear-gradient(120deg,var(--g8),var(--g6));color:#fff;border:0">
+   <div class="flex wrap" style="gap:16px"><div style="font-size:40px">💡</div><div style="flex:1;min-width:200px"><b style="font-size:16px">Lebih murah dibanding beli terpisah</b><p style="color:#cfe5d4;font-size:13.5px">Obat rayap sintetis sekitar Rp104.000/L ditambah cat atau pernis. LAKA menggabungkan keduanya seharga Rp60.000/L.</p></div></div>
+ </div>`,
+
+trace:()=>`
+ <div class="grid g2">
+   <div class="card" style="text-align:center">
+     <div class="scan idle" id="scan">
+       <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges">${qrSvg()}</svg>
+       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="laser"></div>
+     </div>
+     <div class="field mt" style="text-align:left"><label>Atau ketik kode batch</label><input id="tr-code" value="GL-2601-NGD"></div>
+     <button class="btn btn-p btn-w" id="tr-go">📷 Pindai & Lacak</button>
+   </div>
+   <div class="card" id="tr-res">
+     <div style="display:grid;place-items:center;height:100%;min-height:260px;text-align:center;color:var(--mute)">
+       <div><svg viewBox="0 0 120 150" class="mascot" style="width:110px;margin:0 auto"><use href="#mascot"/></svg><p class="mt-s">Pindai QR pada kemasan untuk melihat<br>desa asal cangkang dan jejak produksinya.</p></div>
+     </div>
+   </div>
+ </div>`,
+
+orders:()=>`
+ ${S.orders.map(o=>`<div class="card mb hov">
+   <div class="card-head"><div><h3>📦 ${o.id}</h3><span class="hint">${o.items}</span></div><b>${rp(o.total)}</b></div>
+   <div class="flex between sm muted" style="margin-bottom:6px"><span>Dikemas</span><span>Dikirim</span><span>Tiba</span></div>
+   ${prog([15,60,100][o.step-1]||15,"a")}
+   <div class="flex mt-s sm"><span class="pill-live">${["Sedang dikemas di Wonogiri","Dalam perjalanan ke Solo","Pesanan tiba"][o.step-1]}</span></div>
+ </div>`).join("")}
+ <div class="card"><h3>🎁 Program sampel</h3><p class="hint mt-s">300 pembeli pertama mendapat sampel 250 ml gratis. Ajak tetanggamu!</p><button class="btn btn-a btn-s mt" onclick="toast('🎁','Kode undangan disalin: METE-DARMO')">Bagikan kode undangan</button></div>`,
+
+/* ---------------- MITRA PERAJIN ---------------- */
+mhome:()=>`
+ <div class="card" style="background:linear-gradient(130deg,var(--g8),var(--g6));color:#fff;border:0">
+   <div class="flex between wrap" style="gap:16px">
+     <div><span class="tag" style="background:rgba(255,255,255,.15);color:#fff">🥜 Mitra sejak Jan 2027</span>
+       <div class="sm" style="color:#cfe5d4;margin-top:10px">Penghasilan dari cangkang bulan ini</div>
+       <div class="big-num" style="color:var(--a4)"><span data-count="380000" data-pre="Rp">0</span></div>
+       <div class="sm" style="color:#cfe5d4">950 kg cangkang · dulu dibakar atau dibuang</div></div>
+     <svg viewBox="0 0 120 150" class="mascot" style="width:110px"><use href="#mascot"/></svg>
+   </div>
+ </div>
+ <div class="grid g4 mt">
+   ${kpi("⚖️ Total setoran","<span data-count='3.2' data-dec='1' data-suf=' ton'>0</span>","sejak bergabung","","⚖️")}
+   ${kpi("💰 Harga cangkang","Rp400","per kg · dijemput","amb","💰")}
+   ${kpi("🌍 CO₂e kamu cegah","<span data-count='0.74' data-dec='2' data-suf=' t'>0</span>","setara 30 pohon","","🌳")}
+   ${kpi("🧤 Paket APD","<span data-count='2'>0</span>","sarung tangan diterima","dark","🧤")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card"><div class="card-head"><h3>🚚 Jemput berikutnya</h3><span class="tag a">3 hari lagi</span></div>
+     <div class="li"><div class="lic">📍</div><div class="lt"><b>Kamis, 10 Des · 08.00</b><span>Titik kumpul Balai Desa Ngadirojo</span></div></div>
+     <div class="li"><div class="lic">🧑‍🌾</div><div class="lt"><b>Koordinator: Pak Wardi</b><span>Insentif koordinator Rp25/kg</span></div></div>
+     <button class="btn btn-p btn-w mt" data-goto="setor">Siapkan setoran →</button></div>
+   <div class="card"><div class="card-head"><h3>🏆 Desa paling rajin</h3><span class="pill-live">Bulan ini</span></div>
+     ${[["Ngadirojo",9.4],["Jatisrono",7.8],["Sidoharjo",5.1],["Slogohimo",3.6]].map((d,i)=>`<div class="mt-s"><div class="flex between sm"><b>${["🥇","🥈","🥉","4."][i]} ${d[0]}</b><span>${fmt(d[1],1)} ton</span></div>${prog(d[1]/9.4*100,i?"":"a")}</div>`).join("")}</div>
+ </div>`,
+
+setor:()=>`
+ <div class="grid g2">
+   <div class="card">
+     <h3>⚖️ Setor cangkang baru</h3>
+     <div class="field mt"><label>Berat cangkang: <b id="st-kv">300</b> kg</label><input type="range" id="st-kg" min="10" max="1000" step="10" value="300"></div>
+     <div class="field"><label>Kondisi</label><select id="st-c"><option value="1">Kering, bersih (Rp400/kg)</option><option value=".9">Agak basah (Rp360/kg)</option></select></div>
+     <div style="background:var(--g1);border-radius:16px;padding:16px;text-align:center">
+       <div class="sm muted">Perkiraan bayaran</div><div class="big-num" id="st-out">Rp120.000</div>
+       <div class="sm muted mt-s" id="st-imp">≈ 0,07 ton CO₂e dicegah · 54 kg minyak · 234 kg bungkil jadi briket</div>
+     </div>
+     <button class="btn btn-a btn-w mt" id="st-go">Kirim data setoran</button>
+   </div>
+   <div class="card"><div class="card-head"><h3>🧾 Riwayat setoran</h3><span class="tag">Transparan</span></div><div class="list" id="st-list"></div></div>
+ </div>`,
+
+jadwal:()=>`
+ <div class="grid g2">
+   <div class="card"><div class="card-head"><h3>📅 Desember 2026</h3><span class="tag a">● Jemput</span></div>
+     <div class="cal">${["Sn","Sl","Rb","Km","Jm","Sb","Mg"].map(d=>`<div class="dn">${d}</div>`).join("")}
+     ${Array.from({length:35},(_,i)=>{const d=i-0;const day=d+1;if(day>31)return`<div class="d mute">${day-31}</div>`;
+       const pk=[3,10,17,24,31].includes(day),td=day===7;return`<div class="d ${pk?'pk':''} ${td?'today':''}">${day}</div>`}).join("")}</div></div>
+   <div class="card"><h3>🚚 Rute truk minggu ini</h3>
+     <div class="tl mt" id="route"><div class="tl-fill" id="route-f"></div>
+       ${[["08.00 · Ngadirojo","Balai desa · 9 perajin"],["09.30 · Sidoharjo","Pos ronda · 6 perajin"],["11.00 · Jatisrono","Pasar · 11 perajin"],["13.30 · Gudang GIRILAKA","Timbang ulang & bayar"]].map(r=>`<div class="tl-i"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}
+     </div><span class="pill-live">Truk sedang menuju Sidoharjo</span></div>
+ </div>`,
+
+bayar:()=>`
+ <div class="grid g4">
+   ${kpi("💰 Total diterima","<span data-count='1280000' data-pre='Rp'>0</span>","sejak bergabung","dark","💰")}
+   ${kpi("📆 Dibayar","2 hari","setelah timbang","","⏱️")}
+   ${kpi("🧤 Dana APD","1%","pendapatan GIRILAKA","amb","🧤")}
+   ${kpi("👥 Pengupas terlindungi","<span data-count='119'>0</span>","orang · tahun 1","","🛡️")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card"><h3>🧾 Pembayaran</h3><div class="list mt-s">
+     ${[["28 Nov","320 kg",128000,"Lunas"],["21 Nov","280 kg",112000,"Lunas"],["14 Nov","350 kg",140000,"Lunas"],["7 Nov","300 kg",120000,"Lunas"]].map(p=>`<div class="li"><div class="lic">✅</div><div class="lt"><b>${p[0]} · ${p[1]}</b><span>Transfer ke rekening kelompok</span></div><div class="lr" style="color:var(--g6)">+${rp(p[2])}</div></div>`).join("")}</div></div>
+   <div class="card"><h3>🧤 Dana Sarung Tangan Pengupas</h3><p class="hint mt-s">Getah cangkang mete dapat mengiritasi kulit. Setiap pembelian LAKA menyisihkan dana untuk paket alat pelindung Rp25.000.</p>
+     <div class="mt"><div class="flex between sm"><b>Paket tersalur tahun 1</b><span>119 / 119</span></div>${prog(100)}</div>
+     <div class="mt-s"><div class="flex between sm"><b>Target tahun 2</b><span>96 / 256</span></div>${prog(37.5,"a")}</div>
+     <div class="mt-s"><div class="flex between sm"><b>Target tahun 3</b><span>0 / 410</span></div>${prog(2,"a")}</div>
+   </div>
+ </div>`,
+
+/* ---------------- TOKO & INDUSTRI ---------------- */
+thome:()=>`
+ <div class="grid g4">
+   ${kpi("🛒 Terjual bulan ini","<span data-count='86' data-suf=' L'>0</span>","+18% dari bulan lalu","dark","🛢️")}
+   ${kpi("💵 Margin toko","<span data-count='1290000' data-pre='Rp'>0</span>","Rp15.000 per liter","amb","💵")}
+   ${kpi("📦 Stok tersisa","<span data-count='42' data-suf=' L'>0</span>","cukup 2 minggu","","📦")}
+   ${kpi("⭐ Rating pembeli","4,8","dari 64 ulasan","","⭐")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card"><div class="card-head"><h3>📊 Penjualan mingguan (liter)</h3><span class="pill-live">Live</span></div>
+     <div class="bars" style="height:180px">${[14,19,22,31].map(v=>`<div class="bar-g"><b>${v}</b><div class="bar-stack" data-h="${v/31*92}"><i style="height:100%;background:linear-gradient(var(--a4),var(--a6))"></i></div></div>`).join("")}</div>
+     <div class="bar-x">${["M1","M2","M3","M4"].map(x=>`<span>${x}</span>`).join("")}</div></div>
+   <div class="card"><h3>🔔 Pemberitahuan</h3><div class="list mt-s">
+     <div class="li"><div class="lic" style="background:#fde8e3">⚠️</div><div class="lt"><b>LAKA 250 ml hampir habis</b><span>Sisa 6 botol</span></div></div>
+     <div class="li"><div class="lic">🎥</div><div class="lt"><b>Materi promosi baru</b><span>Video demo pelapisan kandang</span></div></div>
+     <div class="li"><div class="lic" style="background:var(--a1)">🏷️</div><div class="lt"><b>Rak display gratis</b><span>Untuk toko dengan penjualan > 50 L</span></div></div></div>
+     <button class="btn btn-p btn-w mt" data-goto="grosir">Pesan ulang →</button></div>
+ </div>`,
+
+stok:()=>`
+ <div class="card">
+   ${[["LAKA 250 ml",6,40],["LAKA 1 L",28,60],["LAKA 5 L",8,12],["Briket GIRI (kg)",150,200]].map(s=>{const p=s[1]/s[2]*100;return`<div class="li"><div class="lic">${p<30?"⚠️":"📦"}</div><div class="lt"><b>${s[0]}</b><span>${s[1]} dari ${s[2]}</span><div class="mt-s">${prog(p,p<30?"r":(p<60?"a":""))}</div></div><div class="lr">${Math.round(p)}%</div></div>`}).join("")}
+ </div>
+ <div class="card mt"><h3>📍 Toko mitra di Solo Raya</h3><p class="hint mt-s">Target 10 toko di tahun 1, 25 toko di tahun 2, dan 40 toko di tahun 3.</p>
+   <div class="mt">${[[1,10],[2,25],[3,40]].map(t=>`<div class="mt-s"><div class="flex between sm"><b>Tahun ${t[0]}</b><span>${t[1]} toko</span></div>${prog(t[1]/40*100,"a")}</div>`).join("")}</div></div>`,
+
+grosir:()=>`
+ <div class="grid g2">
+   <div class="card"><h3>🧾 Keranjang grosir</h3><div class="list mt-s" id="gr-list"></div></div>
+   <div class="card" style="align-self:start"><h3>Ringkasan</h3>
+     <div class="list mt-s" id="gr-sum"></div>
+     <button class="btn btn-a btn-w mt" id="gr-go">Kirim pesanan</button>
+     <p class="hint mt-s">Harga toko mitra LAKA 1 L Rp45.000. Pengiriman dari Wonogiri 1–2 hari.</p></div>
+ </div>`,
+
+kontrak:()=>`
+ <div class="grid g2">
+   <div class="card"><h3>🛢️ Kontrak LAKA Teknis</h3>
+     <div class="field mt"><label>Volume per bulan: <b id="kt-v">500</b> kg</label><input type="range" id="kt" min="100" max="3000" step="50" value="500"></div>
+     <div class="field"><label>Durasi</label><select id="kt-d"><option value="3">1 triwulan (3 bulan)</option><option value="6">2 triwulan (6 bulan)</option><option value="12">4 triwulan (12 bulan)</option></select></div>
+     <div style="background:var(--a1);border-radius:16px;padding:16px">
+       <div class="flex between sm"><span>Harga normal</span><s id="kt-n" class="muted"></s></div>
+       <div class="flex between sm mt-s"><span>Potongan kontrak 5%</span><b id="kt-disc" style="color:var(--g6)"></b></div>
+       <div class="flex between mt"><b>Total kontrak</b><span class="big-num" style="font-size:26px" id="kt-t"></span></div></div>
+     <button class="btn btn-p btn-w mt" id="kt-go">Ajukan kontrak</button></div>
+   <div class="card"><h3>📄 Spesifikasi</h3><div class="list mt-s">
+     <div class="li"><div class="lic">🧪</div><div class="lt"><b>Minyak cangkang mete (CNSL)</b><span>Sudah melalui pemanasan dekarboksilasi</span></div></div>
+     <div class="li"><div class="lic">🏭</div><div class="lt"><b>Untuk pelapis, resin, bahan friksi</b><span>Pengganti bahan fenolik impor</span></div></div>
+     <div class="li"><div class="lic">🏷️</div><div class="lt"><b>Rp11.000 / kg</b><span>Pengiriman dalam drum atau IBC</span></div></div>
+     <div class="li"><div class="lic">🔬</div><div class="lt"><b>Sertifikat uji tiap batch</b><span>Kadar air, viskositas, berat jenis</span></div></div></div></div>
+ </div>`,
+
+/* ---------------- ADMIN ---------------- */
+dash:()=>`
+ <div class="grid g4">
+   ${kpi("💰 Pendapatan tahun 1","<span data-count='298.4' data-dec='1' data-pre='Rp' data-suf=' jt'>0</span>","tahun 3: Rp1.024,8 jt","dark","📈")}
+   ${kpi("📈 IRR","<span data-count='72.6' data-dec='1' data-suf='%'>0</span>","biaya modal 12%","amb","📈")}
+   ${kpi("💎 NPV (12%)","<span data-count='207.9' data-dec='1' data-pre='Rp' data-suf=' jt'>0</span>","horizon 3 tahun","","💎")}
+   ${kpi("⏱️ Payback","<span data-count='2.02' data-dec='2' data-suf=' th'>0</span>","Net B/C 3,26","","⏱️")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card lg-span2" style="grid-column:1/-1">
+     <div class="card-head"><h3>📊 Proyeksi pendapatan per lini (juta rupiah)</h3><span class="pill-live">Proyeksi</span></div>
+     <div class="bars">${[[150,92.4,56.0],[350,178.0,112.0],[600,256.7,168.1]].map(y=>{const t=y[0]+y[1]+y[2];return`<div class="bar-g"><b>Rp${fmt(t,1)} jt</b><div class="bar-stack" data-h="${t/1024.8*90}">
+       <i style="height:${y[0]/t*100}%;background:var(--g6)"></i><i style="height:${y[1]/t*100}%;background:var(--a5)"></i><i style="height:${y[2]/t*100}%;background:#5b4a35"></i></div></div>`}).join("")}</div>
+     <div class="bar-x"><span>Tahun 1</span><span>Tahun 2</span><span>Tahun 3</span></div>
+     <div class="legend"><span><i style="background:var(--g6)"></i>LAKA Pelindung Kayu</span><span><i style="background:var(--a5)"></i>LAKA Teknis</span><span><i style="background:#5b4a35"></i>Briket GIRI</span></div>
+   </div>
+   <div class="card"><h3>🧾 Laba bersih</h3><div class="list mt-s">
+     <div class="li"><div class="lic" style="background:#fde8e3">📉</div><div class="lt"><b>Tahun 1</b><span>Fase pengenalan pasar</span></div><div class="lr" style="color:var(--red)">−Rp20,4 jt</div></div>
+     <div class="li"><div class="lic">📈</div><div class="lt"><b>Tahun 2</b><span>32 perajin, 25 toko</span></div><div class="lr" style="color:var(--g6)">Rp85,0 jt</div></div>
+     <div class="li"><div class="lic">🚀</div><div class="lt"><b>Tahun 3</b><span>40 perajin, 40 toko</span></div><div class="lr" style="color:var(--g6)">Rp246,0 jt</div></div></div></div>
+   <div class="card"><h3>⚡ Aktivitas terbaru</h3><div class="list mt-s" id="feed"></div></div>
+ </div>`,
+
+prod:()=>`
+ <div class="card flow">
+   <div class="card-head" style="position:sticky;left:0"><h3>⚙️ Alur produksi sistem tertutup</h3><span class="pill-live">Berjalan</span></div>
+   <svg viewBox="0 0 730 300" id="flow-svg">
+     <path id="fp1" class="fl-path" d="M150 60 H200"/><path id="fp2" class="fl-path" d="M340 60 H390"/>
+     <path id="fp3" class="fl-path" d="M530 60 H580"/><path id="fp4" class="fl-path" d="M270 90 V220"/>
+     <path id="fp5" class="fl-path" d="M200 250 H150"/><path id="fp6" class="fl-path" d="M340 250 C420 250 460 170 460 90" style="stroke:#f2b95c;stroke-dasharray:3 6"/>
+     <path id="fp7" class="fl-path" d="M530 80 C570 110 630 170 650 220"/>
+     ${[["10","30","🥜 Cangkang","Rp400/kg"],["200","30","⚙️ Pres ulir","rendemen 18%"],["390","30","🔥 Pemanasan","140–160 °C"],["580","30","🛡️ LAKA Kayu","Rp60.000/L"],["200","220","⚫ Retort","bungkil 78%"],["10","220","🧱 Briket GIRI","Rp4.000/kg"],["580","220","🛢️ LAKA Teknis","Rp11.000/kg"]].map(n=>`<g class="node"><rect x="${n[0]}" y="${n[1]}" width="140" height="60" rx="14"/><text x="${+n[0]+12}" y="${+n[1]+26}">${n[2]}</text><text class="sm" x="${+n[0]+12}" y="${+n[1]+44}">${n[3]}</text></g>`).join("")}
+     <text x="395" y="190" font-size="11" fill="#9c5f12" font-family="sans-serif" font-weight="700">♨ panas dipakai ulang</text>
+     <g id="flow-dots"></g>
+   </svg>
+ </div>
+ <div class="grid g3 mt">
+   <div class="card"><h3>📦 Batch hari ini</h3><div class="big-num mt-s"><span data-count="240" data-suf=" kg">0</span></div><p class="hint">cangkang masuk pres</p>${prog(64,"a")}<p class="hint mt-s">64% selesai</p></div>
+   <div class="card"><h3>🧪 Uji mutu</h3><div class="list">
+     ${[["Kadar air","Lulus"],["Viskositas","Lulus"],["Kadar abu briket","Lulus"],["Uji rayap (lab mitra)","Proses"]].map(q=>`<div class="li" style="padding:8px 0"><div class="lt"><b style="font-size:13.5px">${q[0]}</b></div><span class="tag ${q[1]==='Lulus'?'':'a'}">${q[1]}</span></div>`).join("")}</div></div>
+   <div class="card"><h3>👷 Keselamatan kerja</h3><p class="hint mt-s">Hari tanpa insiden</p><div class="big-num"><span data-count="47">0</span> hari</div><p class="hint mt-s">Sarung tangan nitril, kacamata, dan ventilasi wajib di ruang pres.</p></div>
+ </div>`,
+
+impact:()=>`
+ <div class="grid g4">
+   ${kpi("♻️ Cangkang dialihkan","<span data-count='180' data-suf=' ton'>0</span>","tahun 3 (60 → 120 → 180)","dark","♻️")}
+   ${kpi("🌍 Emisi dihindari","<span data-count='41.6' data-dec='1' data-suf=' t'>0</span>","CO₂e tahun 3","","🌍")}
+   ${kpi("🛢️ Oli bekas tergantikan","<span data-count='6000' data-suf=' L'>0</span>","tahun 3","","🛢️")}
+   ${kpi("👩‍🌾 Pendapatan pemasok","<span data-count='72' data-pre='Rp' data-suf=' jt'>0</span>","tahun 3","amb","💰")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card"><div class="card-head"><h3>🗺️ Desa pemasok Wonogiri</h3><span class="tag a">Ketuk pin</span></div>
+     <div class="map"><svg viewBox="0 0 400 260">
+       <path d="M40 60 Q120 20 210 40 T370 70 Q390 150 330 210 Q230 250 130 230 Q50 210 30 140Z" fill="#b8d4b0" stroke="#6aa67a" stroke-width="2"/>
+       <path d="M150 150 q30-20 60 0 q20 20-10 30 q-40 10-50-30Z" fill="#8ec1d6" opacity=".8"/><text x="152" y="196" font-size="10" fill="#2f5d3b" font-family="sans-serif">Waduk Gajah Mungkur</text>
+       ${[["Ngadirojo",280,110,9.4],["Jatisrono",320,150,7.8],["Sidoharjo",250,80,5.1],["Slogohimo",345,105,3.6],["Gudang",230,140,0]].map(p=>`<g class="pin" data-pin="${p[0]}|${p[3]}"><circle class="pulse" cx="${p[1]}" cy="${p[2]}" r="7" fill="${p[3]?'#e09a35':'#16301f'}"/><circle cx="${p[1]}" cy="${p[2]}" r="7" fill="${p[3]?'#e09a35':'#16301f'}" stroke="#fff" stroke-width="2.5"/><text x="${p[1]+11}" y="${p[2]+4}" font-size="11" font-weight="700" fill="#16301f" font-family="sans-serif">${p[0]}</text></g>`).join("")}
+     </svg></div></div>
+   <div class="card"><h3>🌱 Tiga pilar terukur</h3>
+     ${[["Profit","NPV Rp207,9 jt · IRR 72,6%",100,""],["People","6 lapangan kerja desa · 410 pengupas dapat APD",82,"a"],["Planet","180 ton cangkang tidak dibakar",90,""]].map(p=>`<div class="mt"><div class="flex between"><b>${p[0]}</b><span class="sm muted">${p[1]}</span></div>${prog(p[2],p[3])}</div>`).join("")}
+     <p class="hint mt">Emisi dihitung dengan metode IPCC: pengganti batu bara dan pembakaran terbuka. Asap karbonisasi dibakar ulang di drum retort.</p></div>
+ </div>`,
+
+fin:()=>`
+ <div class="grid g4">
+   ${kpi("🏗️ Investasi awal","Rp92 jt","aset Rp77 jt + modal kerja Rp15 jt","dark","🏗️")}
+   ${kpi("🏦 Sumber dana","Rp42 + 50 jt","modal pendiri + KUR Mikro 6%","","🏦")}
+   ${kpi("⚖️ Net B/C","<span data-count='3.26' data-dec='2'>0</span>","manfaat > biaya","amb","⚖️")}
+   ${kpi("⏱️ Payback","2,02 th","kas kembali positif awal tahun 3","","⏱️")}
+ </div>
+ <div class="grid g2 mt">
+   <div class="card"><div class="card-head"><h3>🎚️ Uji sensitivitas</h3><span class="pill-live">Interaktif</span></div>
+     <div class="field"><label>Harga jual turun: <b id="sv-pv">0</b>%</label><input type="range" id="sv-p" min="0" max="25" value="0"></div>
+     <div class="field"><label>Volume turun: <b id="sv-vv">0</b>%</label><input type="range" id="sv-v" min="0" max="35" value="0"></div>
+     <div style="border-radius:16px;padding:16px;text-align:center;transition:.3s" id="sv-box">
+       <div class="sm muted">Perkiraan NPV</div><div class="big-num" id="sv-npv">Rp207,9 jt</div><div class="sm" id="sv-msg"></div></div>
+     <p class="hint mt-s">Ambang aman dari proposal: harga boleh turun 14,0% atau volume 22,9% sebelum NPV negatif. Kurva di sini adalah pendekatan linear.</p></div>
+   <div class="card"><h3>📑 Margin per produk</h3><div class="list mt-s">
+     ${[["LAKA Pelindung Kayu 1 L",21679,50000],["LAKA Teknis 1 kg",3457,11000],["Briket GIRI 1 kg",1529,4000]].map(m=>`<div class="li"><div class="lt"><b>${m[0]}</b><span>Biaya ${rp(m[1])} · harga ${rp(m[2])}</span><div class="mt-s">${prog((1-m[1]/m[2])*100,"a")}</div></div><div class="lr">${fmt((1-m[1]/m[2])*100,0)}%</div></div>`).join("")}</div></div>
+ </div>`
+};
+
+function prodCard(p){return`<div class="card prod hov" data-cat="${p.cat}">
+  <div class="pimg" style="background:${p.bg}"><span class="tag a pbadge">${p.badge}</span>${prodArt(p)}</div>
+  <div class="pbody"><b>${p.name}</b><span class="desc">${p.desc}</span>
+  <div class="row"><div class="price">${rp(p.price)} <small>/${p.unit}</small></div><button class="add" data-add="${p.id}" aria-label="Tambah">+</button></div></div></div>`}
+
+/* QR palsu namun meyakinkan */
+function qrSvg(){let s="";const seed=[..."GIRILAKA2601NGD"].reduce((a,c)=>a*31+c.charCodeAt(0),7);let x=seed;
+  const rnd=()=>{x=(x*1103515245+12345)&0x7fffffff;return x/0x7fffffff};
+  const finder=(ox,oy)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++){const e=i==0||i==6||j==0||j==6,c=i>1&&i<5&&j>1&&j<5;if(e||c)s+=`<rect x="${ox+i}" y="${oy+j}" width="1" height="1" fill="#f7f1e6"/>`}};
+  finder(0,0);finder(14,0);finder(0,14);
+  for(let i=0;i<21;i++)for(let j=0;j<21;j++){if((i<8&&j<8)||(i>12&&j<8)||(i<8&&j>12))continue;if(rnd()>.52)s+=`<rect x="${i}" y="${j}" width="1" height="1" fill="#f7f1e6"/>`}
+  return s}
+
+/* =========================================================
+   AFTER RENDER (interaksi per view)
+   ========================================================= */
+const AFTER={
+home(){bindAdd();bindGoto();
+  // carousel
+  let i=0;const sl=$$("#hero .slide"),dt=$$("#hero-dots i");const show=n=>{i=n;sl.forEach((s,k)=>s.classList.toggle("on",k===i));dt.forEach((d,k)=>d.classList.toggle("on",k===i))};
+  dt.forEach((d,k)=>d.onclick=()=>show(k));clearInterval(window._car);window._car=setInterval(()=>{if(!$("#hero"))return clearInterval(window._car);show((i+1)%sl.length)},4200);
+  // before after
+  const ba=$("#ba"),b=$("#ba-b"),h=$("#ba-h");const set=x=>{const r=ba.getBoundingClientRect();let p=Math.max(0,Math.min(100,(x-r.left)/r.width*100));b.style.clipPath=`inset(0 0 0 ${p}%)`;h.style.left=p+"%"};
+  let drag=false;ba.onpointerdown=e=>{drag=true;ba.setPointerCapture(e.pointerId);set(e.clientX)};ba.onpointermove=e=>drag&&set(e.clientX);ba.onpointerup=()=>drag=false;
+  // auto demo
+  let t=0;const demo=setInterval(()=>{if(drag||!$("#ba"))return clearInterval(demo);t+=.05;const r=ba.getBoundingClientRect();set(r.left+r.width*(.5+.3*Math.sin(t)))},40);setTimeout(()=>clearInterval(demo),5000);
+  // kalkulator
+  const upd=()=>{const L=+$("#calc-l").value,c=+$("#calc-t").value;$("#calc-lv").textContent=L;setP($("#calc-l"));
+    const liter=Math.ceil(L/c*2);$("#calc-out").textContent=liter+" L";
+    const n5=Math.floor(liter/5),n1=liter-n5*5,cost=n5*250000+n1*60000;$("#calc-rp").textContent=rp(cost);
+    $("#calc-s").textContent=(n5?n5+"× jeriken 5 L":"")+(n5&&n1?" + ":"")+(n1?n1+"× 1 L":"");window._calc={n5,n1}};
+  $("#calc-l").oninput=upd;$("#calc-t").onchange=upd;upd();
+  $("#calc-buy").onclick=()=>{const {n5,n1}=window._calc;if(n5)addCart("p5",n5,true);if(n1)addCart("p1",n1,true);toast("🛒","Kebutuhan dimasukkan ke keranjang");bumpCart()}
+},
+shop(){bindAdd();$$(".chip").forEach(c=>c.onclick=()=>{$$(".chip").forEach(x=>x.classList.toggle("on",x===c));
+  $$("#plist .prod").forEach((p,k)=>{const show=c.dataset.c==="all"||p.dataset.cat===c.dataset.c;p.style.display=show?"":"none";if(show){p.style.animation="none";void p.offsetWidth;p.style.animation=`viewIn .45s ${k*.05}s both`}})})},
+trace(){$("#tr-go").onclick=()=>{const sc=$("#scan");sc.classList.remove("idle");$("#tr-go").disabled=true;$("#tr-go").textContent="Memindai…";
+  setTimeout(()=>{sc.classList.add("idle");$("#tr-go").disabled=false;$("#tr-go").textContent="📷 Pindai lagi";renderTrace($("#tr-code").value||"GL-2601-NGD")},1800)}},
+orders(){},
+mhome(){bindGoto()},
+setor(){const upd=()=>{const kg=+$("#st-kg").value,c=+$("#st-c").value;$("#st-kv").textContent=kg;setP($("#st-kg"));
+   $("#st-out").textContent=rp(kg*400*c);$("#st-imp").textContent=`≈ ${fmt(kg*0.000231,2)} ton CO₂e dicegah · ${fmt(kg*.18,0)} kg minyak · ${fmt(kg*.78,0)} kg bungkil jadi briket`};
+  $("#st-kg").oninput=upd;$("#st-c").onchange=upd;upd();renderSetor();
+  $("#st-go").onclick=()=>{const kg=+$("#st-kg").value;S.setor.unshift({d:"Hari ini",kg,v:"Ngadirojo",n:1});renderSetor();modal("Setoran tercatat!",`${fmt(kg)} kg cangkang akan dijemput Kamis. Bayaran ${rp(kg*400*+$("#st-c").value)} dikirim 2 hari setelah ditimbang.`,"Mantap!")}},
+jadwal(){setTimeout(()=>{$("#route-f").style.height="45%";$$("#route .tl-i").forEach((e,i)=>setTimeout(()=>{if(i<2)e.classList.add("on")},400+i*600))},200)},
+bayar(){},thome(){bindGoto()},stok(){},
+grosir(){renderGrosir()},
+kontrak(){const upd=()=>{const v=+$("#kt").value,d=+$("#kt-d").value;$("#kt-v").textContent=fmt(v);setP($("#kt"));const n=v*d*11000;
+  $("#kt-n").textContent=rp(n);$("#kt-disc").textContent="−"+rp(n*.05);$("#kt-t").textContent=rp(n*.95)};$("#kt").oninput=upd;$("#kt-d").onchange=upd;upd();
+  $("#kt-go").onclick=()=>modal("Kontrak diajukan!","Tim GIRILAKA akan mengirim sampel dan lembar data keselamatan dalam 2 hari kerja.","Siap")},
+dash(){const evs=[["🥜","Bu Sri setor 320 kg cangkang","Ngadirojo · 2 mnt lalu"],["🛒","Pak Darmo beli LAKA 5 L","Sukoharjo · 5 mnt lalu"],["🏪","TB Sumber Rejeki pesan 24 L","Karanganyar · 12 mnt lalu"],["🏭","CV Kampas Jaya kontrak 1,5 ton","Klaten · 30 mnt lalu"],["🧤","12 paket APD dibagikan","Jatisrono · 1 jam lalu"],["🔥","Briket 200 kg ke pande besi","Wonogiri · 2 jam lalu"]];
+  let k=0;const feed=$("#feed");const push=()=>{if(!$("#feed"))return clearInterval(window._fd);const e=evs[k++%evs.length];const d=document.createElement("div");d.className="li";d.style.animation="viewIn .5s";
+    d.innerHTML=`<div class="lic">${e[0]}</div><div class="lt"><b>${e[1]}</b><span>${e[2]}</span></div>`;feed.prepend(d);while(feed.children.length>4)feed.lastChild.remove()};
+  for(let i=0;i<4;i++)push();clearInterval(window._fd);window._fd=setInterval(push,3000)},
+prod(){const g=$("#flow-dots");const paths=["fp1","fp2","fp3","fp4","fp5","fp6","fp7"].map(id=>$("#"+id));const dots=[];
+  paths.forEach((p,pi)=>{const L=p.getTotalLength();for(let j=0;j<3;j++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("r",pi===5?4:5.5);c.setAttribute("fill",pi===5?"#f2b95c":(pi===4||pi===3?"#5b4a35":"#e09a35"));g.appendChild(c);dots.push({c,p,L,o:j/3})}});
+  let t0=performance.now();(function f(t){if(!$("#flow-dots"))return;const k=(t-t0)/4000;dots.forEach(d=>{const pt=d.p.getPointAtLength(((k+d.o)%1)*d.L);d.c.setAttribute("cx",pt.x);d.c.setAttribute("cy",pt.y)});requestAnimationFrame(f)})(t0)},
+impact(){$$(".pin").forEach(p=>p.onclick=()=>{const [n,t]=p.dataset.pin.split("|");toast(t>0?"🥜":"🏭",t>0?`${n}: ${fmt(+t,1)} ton cangkang bulan ini`:"Gudang & pabrik mini GIRILAKA")})},
+fin(){const upd=()=>{const p=+$("#sv-p").value,v=+$("#sv-v").value;$("#sv-pv").textContent=p;$("#sv-vv").textContent=v;setP($("#sv-p"));setP($("#sv-v"));
+  const npv=207.9*(1-p/14.0-v/22.9);$("#sv-npv").textContent=(npv<0?"−":"")+"Rp"+fmt(Math.abs(npv),1)+" jt";
+  const box=$("#sv-box");box.style.background=npv>=60?"var(--g1)":npv>=0?"var(--a1)":"#fde8e3";$("#sv-npv").style.color=npv>=0?"var(--g8)":"var(--red)";
+  $("#sv-msg").textContent=npv>=60?"✅ Usaha tetap layak":npv>=0?"⚠️ Mendekati ambang aman":"❌ NPV negatif, perlu strategi mitigasi"};
+  $("#sv-p").oninput=upd;$("#sv-v").oninput=upd;upd()}
+};
+function setP(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")}
+function bindGoto(){$$("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto))}
+
+function renderTrace(code){const v=code.toUpperCase().includes("JTS")?"Jatisrono":"Ngadirojo";
+  $("#tr-res").innerHTML=`<div class="view"><div class="card-head"><div><span class="tag">✅ Terverifikasi</span><h3 class="mt-s">Batch ${code.toUpperCase()}</h3></div><span style="font-size:34px">🛡️</span></div>
+   <div class="grid g2" style="gap:10px"><div style="background:var(--a1);border-radius:14px;padding:12px"><div class="sm muted">Desa asal cangkang</div><b>${v}, Wonogiri</b></div>
+   <div style="background:var(--g1);border-radius:14px;padding:12px"><div class="sm muted">Cangkang diselamatkan</div><b>1,6 kg / liter</b></div></div>
+   <div class="tl mt" id="tl"><div class="tl-fill" id="tl-f"></div>
+   ${[["Dikupas perajin",`Kelompok perajin ${v} · 3 Jan 2027`],["Dijemput & ditimbang","Dibayar Rp400/kg · 5 Jan"],["Dipres ulir","Rendemen 18% · 6 Jan"],["Dipanaskan 150 °C","Dekarboksilasi agar lebih aman · 6 Jan"],["Lulus uji mutu","Kadar air & viskositas · 8 Jan"],["Dikemas & diberi QR","Siap dikirim · 9 Jan"]].map(s=>`<div class="tl-i"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>`;
+  setTimeout(()=>{$("#tl-f").style.height="calc(100% - 24px)";$$("#tl .tl-i").forEach((e,i)=>setTimeout(()=>e.classList.add("on"),i*400))},100);confetti()}
+
+function renderSetor(){$("#st-list").innerHTML=S.setor.map(s=>`<div class="li" ${s.n?'style="animation:viewIn .5s"':''}><div class="lic">${s.n?"🆕":"🥜"}</div><div class="lt"><b>${s.d} · ${fmt(s.kg)} kg</b><span>${s.v} · ${s.n?"Menunggu jemput":"Sudah dibayar"}</span></div><div class="lr" style="color:var(--g6)">${rp(s.kg*400)}</div></div>`).join("")}
+
+const GR=[["p1","LAKA 1 L",45000,"L"],["p5","LAKA 5 L",215000,"jeriken"],["p250","LAKA 250 ml",13500,"botol"],["br","Briket GIRI",4000,"kg"]];
+function renderGrosir(){S.grosir.p5??=4;S.grosir.p250??=20;
+  $("#gr-list").innerHTML=GR.map(g=>`<div class="li"><div class="lic" style="background:#fff;border:1px solid var(--line)"><svg viewBox="0 0 80 110" style="width:26px;height:32px"><use href="#${PRODUCTS.find(p=>p.id===g[0]).art}"/></svg></div><div class="lt"><b>${g[1]}</b><span>${rp(g[2])}/${g[3]} (harga toko)</span></div>
+    <div class="qty"><button data-q="${g[0]}" data-d="-">−</button><b style="min-width:30px;text-align:center">${S.grosir[g[0]]||0}</b><button data-q="${g[0]}" data-d="+">+</button></div></div>`).join("");
+  const sub=GR.reduce((a,g)=>a+(S.grosir[g[0]]||0)*g[2],0);
+  $("#gr-sum").innerHTML=`<div class="li"><div class="lt"><span>Subtotal</span></div><div class="lr">${rp(sub)}</div></div><div class="li"><div class="lt"><span>Ongkir</span></div><div class="lr" style="color:var(--g6)">${sub>=1000000?"Gratis":rp(25000)}</div></div><div class="li"><div class="lt"><b>Total</b></div><div class="lr big-num" style="font-size:22px">${rp(sub+(sub>=1000000?0:25000))}</div></div>`;
+  $$("[data-q]").forEach(b=>b.onclick=()=>{const k=b.dataset.q,step=k==="br"?10:(k==="p250"?5:1);S.grosir[k]=Math.max(0,(S.grosir[k]||0)+(b.dataset.d==="+"?step:-step));renderGrosir()});
+  $("#gr-go").onclick=()=>modal("Pesanan grosir terkirim!","Stok akan dikirim dari Wonogiri dalam 1–2 hari. Rak display menyusul.","Sip")}
+
+/* =========================================================
+   KERANJANG
+   ========================================================= */
+function bindAdd(){$$("[data-add]").forEach(b=>b.onclick=e=>{addCart(b.dataset.add,1);flyToCart(b);})}
+function addCart(id,q=1,silent){S.cart[id]=(S.cart[id]||0)+q;updateCart();if(!silent){const p=PRODUCTS.find(x=>x.id===id);toast("✅",p.name+" ditambahkan")}}
+function updateCart(){const n=Object.values(S.cart).reduce((a,b)=>a+b,0);const d=$("#cart-dot");d.textContent=n;d.classList.toggle("hidden",!n)}
+function bumpCart(){const c=$("#btn-cart");c.animate([{transform:"scale(1)"},{transform:"scale(1.3) rotate(-10deg)"},{transform:"scale(1)"}],{duration:500,easing:"cubic-bezier(.2,.9,.3,1.5)"})}
+function flyToCart(btn){const a=btn.getBoundingClientRect(),b=$("#btn-cart").getBoundingClientRect();const f=document.createElement("div");
+  f.textContent="🛢️";f.style.cssText=`position:fixed;z-index:99;left:${a.left}px;top:${a.top}px;font-size:24px;pointer-events:none`;document.body.appendChild(f);
+  f.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${(b.left-a.left)/2}px,${(b.top-a.top)/2-80}px) scale(1.4)`},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(.4)`,opacity:.3}],{duration:750,easing:"cubic-bezier(.5,0,.5,1)"}).onfinish=()=>{f.remove();bumpCart()}}
+function openCart(){renderCart();$("#overlay").classList.add("on");$("#drawer").classList.add("on")}
+function closeCart(){$("#overlay").classList.remove("on");$("#drawer").classList.remove("on")}
+$("#btn-cart").onclick=openCart;$("#overlay").onclick=closeCart;$("#dr-x").onclick=closeCart;
+function renderCart(){const ids=Object.keys(S.cart).filter(k=>S.cart[k]>0);
+  if(!ids.length){$("#dr-body").innerHTML=`<div style="text-align:center;padding:40px 0;color:var(--mute)"><svg viewBox="0 0 120 150" class="mascot" style="width:100px;margin:0 auto"><use href="#mascot"/></svg><p class="mt-s">Keranjang masih kosong.</p></div>`;$("#dr-foot").innerHTML=`<button class="btn btn-p btn-w" onclick="closeCart();go('shop')">Lihat katalog</button>`;return}
+  let tot=0;$("#dr-body").innerHTML=ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id),q=S.cart[id];tot+=p.price*q;
+    return`<div class="li"><div class="lic" style="background:${p.bg}"><svg viewBox="0 0 80 110" style="width:26px;height:32px"><use href="#${p.art}"/></svg></div><div class="lt"><b>${p.name}</b><span>${rp(p.price)}</span></div><div class="qty"><button data-cq="${id}" data-d="-">−</button><b>${q}</b><button data-cq="${id}" data-d="+">+</button></div></div>`}).join("")+
+    `<div style="background:var(--g1);border-radius:14px;padding:12px;margin-top:12px;font-size:13px">🧤 ${rp(tot*.01)} dari belanjaanmu masuk <b>Dana Sarung Tangan Pengupas</b>.</div>`;
+  $("#dr-foot").innerHTML=`<div class="flex between mb"><span class="muted">Total</span><span class="big-num" style="font-size:26px">${rp(tot)}</span></div><button class="btn btn-a btn-w" id="checkout">Bayar sekarang</button>`;
+  $$("[data-cq]").forEach(b=>b.onclick=()=>{S.cart[b.dataset.cq]+=b.dataset.d==="+"?1:-1;if(S.cart[b.dataset.cq]<=0)delete S.cart[b.dataset.cq];updateCart();renderCart()});
+  $("#checkout").onclick=()=>{const items=ids.map(id=>PRODUCTS.find(x=>x.id===id).name.replace("LAKA Pelindung Kayu","LAKA")+" × "+S.cart[id]).join(", ");
+    S.orders.unshift({id:"GL-0"+(413+S.orders.length),items,total:tot,step:1});S.cart={};updateCart();closeCart();
+    modal("Pesanan berhasil!","Terima kasih. Cangkang yang kamu selamatkan dapat dilacak lewat QR di kemasan.","Lihat pesanan");$("#m-ok").onclick=()=>{$("#modal").classList.remove("on");go("orders")}}}
+</script>
+</body>
+</html>
